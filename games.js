@@ -496,6 +496,12 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "Find The Needle",
+    image: "images/Find The Needle.jpg",
+    url: "https://geodmeeeeee.github.io/awfawfafw/Find%20The%20Needle/",
+    tags: ["simulation"]
+  },
+  {
     title: "Fireboy And Watergirl 2 Light Temple",
     image: "images/Fireboy And Watergirl 2 Light Temple.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Fireboy%20And%20Watergirl%202%20Light%20Temple/",
