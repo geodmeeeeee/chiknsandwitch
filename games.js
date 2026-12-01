@@ -1156,6 +1156,12 @@ const games = [
     tags: ["adventure"]
   },
   {
+    title: "They Are Coming",
+    image: "images/They Are Coming.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/They%20Are%20Coming/",
+    tags: ["shooter"]
+  },
+  {
     title: "This Is The Only Level",
     image: "images/This Is The Only Level.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/thisistheonlylevel/",
