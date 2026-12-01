@@ -160,6 +160,12 @@ const games = [
     tags: ["sports","multiplayer"]
   },
   {
+    title: "Basketball Legends 2020",
+    image: "images/Basketball Legends 2020.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Basketball%20Legends%202020/",
+    tags: ["sports","multiplayer"]
+  },
+  {
     title: "Basketball Stars",
     image: "images/Basketball Stars.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Basketball%20Stars/",
