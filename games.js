@@ -364,6 +364,12 @@ const games = [
     tags: ["simulation"]
   },
   {
+    title: "Crazy Crash Landing",
+    image: "images/Crazy Crash Landing.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Crazy%20Crash%20Landing/",
+    tags: ["simulation"]
+  },
+  {
     title: "Crazy Motorcycle",
     image: "images/Crazy Motorcycle.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Crazy%20Motorcycle/",
