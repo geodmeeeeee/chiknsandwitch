@@ -1091,6 +1091,12 @@ const games = [
     tags: ["driving"]
   },
   {
+    title: "Snail Bob 2",
+    image: "images/Snail Bob 2.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Snail%20Bob%202/",
+    tags: ["puzzle"]
+  },
+  {
     title: "Space Waves",
     image: "images/Space Waves.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Space%20Waves/",
