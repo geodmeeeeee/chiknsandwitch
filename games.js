@@ -1301,6 +1301,12 @@ const games = [
     tags: ["puzzle"]
   },
   {
+    title: "Worlds Hardest Game 3",
+    image: "images/Worlds Hardest Game 3.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Worlds%20Hardest%20Game%203/",
+    tags: ["puzzle"]
+  },
+  {
     title: "Worlds Hardest Game",
     image: "images/Worlds Hardest Game.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Worlds%20Hardest%20Game/",
