@@ -322,6 +322,12 @@ const games = [
     tags: ["driving"]
   },
   {
+    title: "Chaos Faction 2",
+    image: "images/Chaos Faction 2.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Chaos%20Faction%202",
+    tags: ["fighting"]
+  },
+  {
     title: "Choppy Orc",
     image: "images/Choppy Orc.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Choppy%20Orc/",
