@@ -1139,6 +1139,13 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "Super Bike The Champion",
+    image: "images/Super Bike The Champion.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Super%20Bike%20The%20Champion/",
+    tags: ["driving"]
+  },
+
+  {
     title: "Super Liquid Soccer",
     image: "images/Super Liquid Soccer.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Super%20Liquid%20Soccer/",
