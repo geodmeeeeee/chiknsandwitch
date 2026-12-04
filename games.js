@@ -833,6 +833,12 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "Levil Devil",
+    image: "images/Levil Devil",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Level%20Devil/",
+    tags: ["platformer"]
+  },
+  {
     title: "Merge Round Racers",
     image: "images/Merge Round Racers.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Merge%20Round%20Racers/",
