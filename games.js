@@ -725,6 +725,12 @@ const games = [
     tags: ["fighting"]
   },
   {
+    title: "Hollow Knight",
+    image: "images/Hollow Knight.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Hollow%20Knight",
+    tags: ["adventure"]
+  },
+  {
     title: "House Of Hazards",
     image: "images/House Of Hazards.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/House%20Of%20Hazards/",
