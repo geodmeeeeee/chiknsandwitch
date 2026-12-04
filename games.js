@@ -561,6 +561,7 @@ const games = [
     url: "https://geodmeeeeee.github.io/crabfish/Fruit%20Ninja/",
     tags: ["clicker"]
   },
+
   {
     title: "Funny Shooter",
     image: "images/Funny Shooter.jpg",
@@ -746,6 +747,12 @@ const games = [
     image: "images/Idle Football Manager.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Idle%20Football%20Manager/",
     tags: ["clicker"]
+  },
+  {
+    title: "Idian Truck Simulator 3D",
+    image: "images/Indian Truck Simulator 3D.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Indian%20Truck%20Simulator/",
+    tags: ["driving"]
   },
   {
     title: "Into Space 2",
