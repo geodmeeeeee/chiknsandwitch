@@ -846,7 +846,7 @@ const games = [
   },
   {
     title: "Levil Devil",
-    image: "images/Levil Devil",
+    image: "images/Level Devil.jpg",
     url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Level%20Devil/",
     tags: ["platformer"]
   },
@@ -1002,7 +1002,7 @@ const games = [
   },
   {
     title: "Race Arena Survival King",
-    image: "images/Race Arena Survival King.jpg",
+    image: "images/Race Arena Survival King.png",
     url: "https://geodmeeeeee.github.io/awfawfafw/Race%20Survival%20Arena%20King/",
     tags: ["driving"]
   },
