@@ -1007,6 +1007,12 @@ const games = [
     tags: ["strategy"]
   },
   {
+    title: "Police Chase Drifter",
+    image: "images/Police Chase Drifter.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Police%20Chase%20Drifter/",
+    tags: ["driving"]
+  },
+  {
     title: "Polytrack",
     image: "images/polytrack.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Polytrack/",
