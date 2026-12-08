@@ -955,7 +955,13 @@ const games = [
   {
     title: "Papas Cheeseria",
     image: "images/Papas Cheeseria.jpg",
-    url: "ghttps://geodmeeeeee.github.io/crabfish/Papas%20Cheeseria/",
+    url: "https://geodmeeeeee.github.io/crabfish/Papas%20Cheeseria/",
+    tags: ["simulation"]
+  },
+  {
+    title: "Papas Freezeria",
+    image: "images/Papas Freezeria.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Papas%20Freezeria/",
     tags: ["simulation"]
   },
   {
