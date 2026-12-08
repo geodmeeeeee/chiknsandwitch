@@ -815,6 +815,12 @@ const games = [
     tags: ["shooter"]
   },
   {
+    title: "Kitten Cannon",
+    image: "images/Kitten Cannon.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Kitten%20Cannon/",
+    tags: ["simulator"]
+  },
+  {
     title: "Kour.io",
     image: "images/Kour.io.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Kour.io/",
