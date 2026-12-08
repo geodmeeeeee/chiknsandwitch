@@ -816,7 +816,7 @@ const games = [
   },
   {
     title: "Kitten Cannon",
-    image: "images/Kitten Cannon.jpg",
+    image: "images/Kitten Cannon.png",
     url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Kitten%20Cannon/",
     tags: ["simulator"]
   },
