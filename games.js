@@ -827,6 +827,12 @@ const games = [
     tags: ["shooter"]
   },
   {
+    title: "Krillion",
+    image: "images/Krillion.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Krillion/",
+    tags: ["trivia"]
+  },
+  {
     title: "Leader Strike",
     image: "images/Leader Strike.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Leader%20Strike/",
