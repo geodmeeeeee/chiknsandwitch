@@ -935,6 +935,12 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "Noob Steve Parkour",
+    image: "images/Noob Steve Parkour.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Noob%20Steve%20Parkour/",
+    tags: ["platformer"]
+  },
+  {
     title: "OvO",
     image: "images/OvO.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/OvO/",
