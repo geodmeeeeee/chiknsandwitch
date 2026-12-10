@@ -260,15 +260,135 @@ function render(list, animationType = "") {
   updatePagination(pageCount);
 }
 
+function normalizeSearchText(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function searchEditDistance(first, second) {
+  const previousPrevious = [];
+  const previous = Array(second.length + 1);
+  const current = Array(second.length + 1);
+
+  for (let index = 0; index <= second.length; index++) previous[index] = index;
+
+  for (let firstIndex = 1; firstIndex <= first.length; firstIndex++) {
+    current[0] = firstIndex;
+    for (let secondIndex = 1; secondIndex <= second.length; secondIndex++) {
+      const substitutionCost = first[firstIndex - 1] === second[secondIndex - 1] ? 0 : 1;
+      current[secondIndex] = Math.min(
+        current[secondIndex - 1] + 1,
+        previous[secondIndex] + 1,
+        previous[secondIndex - 1] + substitutionCost
+      );
+      if (
+        firstIndex > 1 &&
+        secondIndex > 1 &&
+        first[firstIndex - 1] === second[secondIndex - 2] &&
+        first[firstIndex - 2] === second[secondIndex - 1]
+      ) {
+        current[secondIndex] = Math.min(
+          current[secondIndex],
+          previousPrevious[secondIndex - 2] + 1
+        );
+      }
+    }
+    previousPrevious.splice(0, previousPrevious.length, ...previous);
+    previous.splice(0, previous.length, ...current);
+  }
+
+  return previous[second.length];
+}
+
+function fuzzySearchLimit(length) {
+  if (length <= 2) return 0;
+  if (length <= 7) return 1;
+  if (length <= 11) return 2;
+  return 3;
+}
+
+function getSearchScore(title, rawQuery) {
+  const normalizedTitle = normalizeSearchText(title);
+  const normalizedQuery = normalizeSearchText(rawQuery);
+  if (!normalizedQuery) return 100;
+
+  if (normalizedTitle === normalizedQuery) return 100;
+  if (normalizedTitle.includes(normalizedQuery)) return 90;
+
+  const compactTitle = normalizedTitle.replace(/ /g, "");
+  const compactQuery = normalizedQuery.replace(/ /g, "");
+  if (compactTitle.includes(compactQuery)) return 85;
+
+  const titleWords = normalizedTitle.split(" ");
+  const queryWords = normalizedQuery.split(" ");
+  let totalDistance = 0;
+
+  for (const queryWord of queryWords) {
+    let bestMatch = null;
+    for (const titleWord of titleWords) {
+      if (titleWord === queryWord) {
+        bestMatch = 0;
+        break;
+      }
+
+      if (
+        (queryWord.length >= 2 && titleWord.startsWith(queryWord)) ||
+        (titleWord.length >= 2 && queryWord.startsWith(titleWord))
+      ) {
+        bestMatch = 0;
+        break;
+      }
+
+      const titleSingular = titleWord.endsWith("ies")
+        ? `${titleWord.slice(0, -3)}y`
+        : titleWord;
+      const querySingular = queryWord.endsWith("ies")
+        ? `${queryWord.slice(0, -3)}y`
+        : queryWord;
+      if (titleSingular === querySingular || titleSingular === queryWord || titleWord === querySingular) {
+        bestMatch = 0;
+        break;
+      }
+
+      const distance = searchEditDistance(queryWord, titleWord);
+      if (distance <= fuzzySearchLimit(Math.max(queryWord.length, titleWord.length))) {
+        bestMatch = bestMatch === null ? distance : Math.min(bestMatch, distance);
+      }
+    }
+    if (bestMatch === null) return -1;
+    totalDistance += bestMatch;
+  }
+
+  if (totalDistance === 0) return 80;
+
+  const fullDistance = searchEditDistance(compactQuery, compactTitle);
+  const fullLimit = fuzzySearchLimit(Math.max(compactQuery.length, compactTitle.length));
+  if (fullDistance <= fullLimit) {
+    return Math.max(50, 75 - totalDistance * 5);
+  }
+
+  return 55 - totalDistance * 5;
+}
+
 function filterGames() {
-  const query = search.value.trim().toLowerCase();
+  const query = normalizeSearchText(search.value);
   const selectedTags = [...filterOptions.querySelectorAll("input:checked")].map(input => input.value);
 
   currentPage = 1;
-  render(games.filter(game =>
-    game.title.toLowerCase().includes(query) &&
-    (selectedTags.length === 0 || selectedTags.some(tag => (game.tags || []).includes(tag)))
-  ));
+  const matches = games
+    .map(game => ({ game, score: getSearchScore(game.title, query) }))
+    .filter(({ game, score }) =>
+      score >= 0 &&
+      (selectedTags.length === 0 || selectedTags.some(tag => (game.tags || []).includes(tag)))
+    )
+    .sort((first, second) => second.score - first.score)
+    .map(({ game }) => game);
+
+  render(matches);
 }
 
 function goToPage(page) {

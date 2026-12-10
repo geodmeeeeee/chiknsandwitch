@@ -1,5 +1,7 @@
 Last Updated Dec 10 2026
 
+made the search bar idiot proof (i guess i need this because i have had multiple people ask for Hallow Knight)
+
 Fixed Tomb Of The Mask Not Loading
 
 Removed Peak from games (caused to many issues)
