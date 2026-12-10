@@ -124,12 +124,6 @@ const games = [
     tags: ["strategy"]
   },
   {
-    title: "Arcane Archer",
-    image: "images/Arcane Archer.jpg",
-    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Arcane%20Archer/",
-    tags: ["strategy"]
-  },
-  {
     title: "Bacon May Die",
     image: "images/Bacon May Die.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Bacon%20May%20Die/",
