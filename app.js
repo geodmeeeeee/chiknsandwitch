@@ -473,3 +473,4 @@ updateBatteryStatus();
 setInterval(updateLocalClock, 1000);
 render(games, "pop");
 renderHome();
+
