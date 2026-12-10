@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="updatePopup" class="update-popup" role="status" aria-live="polite" aria-atomic="true" hidden>
+    Updated site
+  </div>
   <main class="container">
     <div class="site-header">
       <nav class="top-navigation" aria-label="Main navigation">
@@ -51,6 +54,7 @@
         <button id="changelogOpen" class="home-link-button" type="button" aria-haspopup="dialog" aria-controls="changelogDialog">
           <svg class="changelog-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
           <span>Changelog</span>
+          <span class="changelog-unread-dot" aria-label="Changelog updated" hidden></span>
         </button>
       </nav>
     </section>

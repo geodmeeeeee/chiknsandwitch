@@ -23,6 +23,8 @@ const changelogDialog = document.getElementById("changelogDialog");
 const changelogClose = document.getElementById("changelogClose");
 const changelogStatus = document.getElementById("changelogStatus");
 const changelogContent = document.getElementById("changelogContent");
+const changelogUnreadDot = changelogOpen.querySelector(".changelog-unread-dot");
+const updatePopup = document.getElementById("updatePopup");
 const pagination = document.getElementById("pagination");
 const previousPage = document.getElementById("previousPage");
 const nextPage = document.getElementById("nextPage");
@@ -353,6 +355,86 @@ function handleGameClick(event) {
 grid.addEventListener("click", handleGameClick, true);
 homeGames.addEventListener("click", handleGameClick, true);
 navigationTabs.forEach(tab => tab.addEventListener("click", () => showView(tab.dataset.view)));
+let currentChangelogHash = "";
+
+function getCookie(name) {
+  const prefix = `${encodeURIComponent(name)}=`;
+  const cookie = document.cookie.split("; ").find(value => value.startsWith(prefix));
+  return cookie ? decodeURIComponent(cookie.slice(prefix.length)) : null;
+}
+
+function setCookie(name, value) {
+  document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; path=/; max-age=31536000; SameSite=Lax`;
+}
+
+function hashChangelog(content) {
+  let hash = 2166136261;
+  for (let index = 0; index < content.length; index += 1) {
+    hash ^= content.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+function markChangelogSeen(hash = currentChangelogHash) {
+  if (!hash) return;
+  currentChangelogHash = hash;
+  setCookie("lastSeenChangelog", hash);
+  changelogUnreadDot.hidden = true;
+  changelogOpen.removeAttribute("aria-label");
+  hideUpdatePopup();
+}
+
+function showUpdatePopup() {
+  updatePopup.hidden = false;
+  updatePopup.classList.remove("is-hiding");
+  updatePopup.classList.remove("is-visible");
+  void updatePopup.offsetWidth;
+  updatePopup.classList.add("is-visible");
+  window.clearTimeout(showUpdatePopup.timeout);
+  showUpdatePopup.timeout = window.setTimeout(() => {
+    hideUpdatePopup();
+  }, 4000);
+}
+
+function hideUpdatePopup() {
+  if (updatePopup.hidden) return;
+  window.clearTimeout(showUpdatePopup.timeout);
+  updatePopup.classList.remove("is-visible");
+  updatePopup.classList.add("is-hiding");
+}
+
+updatePopup.addEventListener("animationend", event => {
+  if (event.animationName === "update-popup-out") {
+    updatePopup.hidden = true;
+    updatePopup.classList.remove("is-hiding");
+  }
+});
+
+async function checkChangelogUpdate() {
+  try {
+    const response = await fetch("changelog.txt", { cache: "no-store" });
+    if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+
+    const content = await response.text();
+    currentChangelogHash = hashChangelog(content);
+    const lastSeenHash = getCookie("lastSeenChangelog");
+
+    if (!lastSeenHash) {
+      setCookie("lastSeenChangelog", currentChangelogHash);
+      return;
+    }
+
+    if (lastSeenHash !== currentChangelogHash) {
+      changelogUnreadDot.hidden = false;
+      changelogOpen.setAttribute("aria-label", "Changelog updated");
+      showUpdatePopup();
+    }
+  } catch (error) {
+    console.error("Unable to check changelog updates.", error);
+  }
+}
+
 changelogOpen.addEventListener("click", async () => {
   changelogDialog.showModal();
   changelogStatus.textContent = "Loading changelog...";
@@ -363,6 +445,7 @@ changelogOpen.addEventListener("click", async () => {
     if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
 
     const content = await response.text();
+    markChangelogSeen(hashChangelog(content));
     changelogContent.textContent = content;
     changelogStatus.textContent = content.trim() ? "" : "No updates yet.";
   } catch (error) {
@@ -473,4 +556,5 @@ updateBatteryStatus();
 setInterval(updateLocalClock, 1000);
 render(games, "pop");
 renderHome();
+checkChangelogUpdate();
 
