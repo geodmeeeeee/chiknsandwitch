@@ -4,7 +4,7 @@ Fixed Tomb Of The Mask Not Loading
 
 Removed Peak from games (caused to many issues)
 
-Added BIFDA or whatever due to special request
+Added battle for dream island 5b (requested by someone idk who but your welcome)
 
 added a notifier that pops up when site updates (check the changelog for what changed)
 
