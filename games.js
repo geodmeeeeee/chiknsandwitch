@@ -172,6 +172,12 @@ const games = [
     tags: ["sports"]
   },
   {
+    title: "Battle For Dream Island 5b",
+    image: "images/Battle For Dream Island 5b.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Battle%20For%20Dream%20Island%205b/",
+    tags: ["platformer"]
+  },
+  {
     title: "Bee Swarm Simulator",
     image: "images/Bee Swarm Simulator.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Bee%20Swarm%20Simulator/",
