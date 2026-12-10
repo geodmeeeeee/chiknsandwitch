@@ -1007,12 +1007,6 @@ const games = [
     tags: ["driving"]
   },
   {
-    title: "Peak",
-    image: "images/Peak.jpg",
-    url: "https://geodmeeeeee.github.io/crabfish/Peak/?cdn=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fwasmdotrip%2FPeak-Port%40main",
-    tags: ["platformer","sports"]
-  },
-  {
     title: "Plants VS Zombies",
     image: "images/Plants VS Zombies.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Plants%20VS%20Zombies/",
@@ -1274,7 +1268,7 @@ const games = [
   {
     title: "Tomb Of The Mask",
     image: "images/Tomb Of The Mask.jpg",
-    url: "geodmeeeeee.github.io/crabfish/Tomb Of The Mask",
+    url: "https://geodmeeeeee.github.io/crabfish/Tomb%20Of%20The%20Mask",
     tags: ["simulation"]
   },
   {
