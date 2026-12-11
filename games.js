@@ -1244,7 +1244,7 @@ const games = [
   {
     title: "There Is No Game",
     image: "images/There Is No Game.jpg",
-    url: "https://geodmeeeeee.github.io/awfawfafw/The%20Stanley%20Parable%20Ultra%20Deluxe/stanleyparable.html",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/There%20Is%20No%20Game/",
     tags: ["puzzle"]
   },
   {
