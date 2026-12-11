@@ -611,6 +611,12 @@ const games = [
     tags: ["fighting"]
   },
   {
+    title: "Gold Digger FRVR",
+    image: "images/Gold Digger FRVR.jpg",
+    url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Gold%20Digger%20FRVR/",
+    tags: ["simulation"]
+  },
+  {
     title: "Google Dino",
     image: "images/Google Dino.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Google%20Dino/",

@@ -1,13 +1,27 @@
-Last Updated Dec 10 2026
+Last Updated Dec 11 2026
+
+Games
+
+added Gold Digger FRVR (requested via form)
+
+
+
+
+
+
+
+Yesterdays additions
+
+QOL 
 
 made the search bar idiot proof (i guess i need this because i have had multiple people ask for Hallow Knight)
 
-Fixed Tomb Of The Mask Not Loading
-
-Removed Peak from games (caused to many issues)
-
-Added battle for dream island 5b (requested by someone idk who but your welcome)
-
 added a notifier that pops up when site updates (check the changelog for what changed)
 
-yes i do listen to what you people submit every day dw it takes me a while to get to all of them because theres like 200 but i do try to listen to all of them but if some games dont work please tell me 
+GAMES 
+
+Fixed Tomb Of The Mask Not Loading
+
+Removed Peak from games
+
+Added battle for dream island 5b
