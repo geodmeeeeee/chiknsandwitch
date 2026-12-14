@@ -73,7 +73,7 @@ const games = [
     title: "A Dance Of Fire And Ice",
     image: "images/A Dance Of Fire And Ice.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/A%20Dance%20Of%20Fire%20And%20Ice/",
-    tags: ["rythm"]
+    tags: ["rhythm"]
   },
   {
     title: "Achievement Unlocked",
@@ -590,7 +590,7 @@ const games = [
     title: "Geometry Dash",
     image: "images/Geometry Dash.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Geometry%20Dash/",
-    tags: ["clicker"]
+    tags: ["platformer","rhythm"]
   },
   {
     title: "Getaway Shootout",
