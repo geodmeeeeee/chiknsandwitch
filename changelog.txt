@@ -1,29 +1,3 @@
-Last Updated Dec 11 2026
+Last Updated Dec 14 2026
 
-Games
-
-added Gold Digger FRVR (requested via form)
-
-added There Is No Game (requested via form)
-
-
-
-
-
-
-
-Yesterdays additions
-
-QOL 
-
-made the search bar idiot proof (i guess i need this because i have had multiple people ask for Hallow Knight)
-
-added a notifier that pops up when site updates (check the changelog for what changed)
-
-GAMES 
-
-Fixed Tomb Of The Mask Not Loading
-
-Removed Peak from games
-
-Added battle for dream island 5b
+Added Minesweeper (requested via form)
