@@ -1212,6 +1212,12 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "Super Star Car",
+    image: "images/Super Star Car.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Super%20Star%20Car/",
+    tags: ["driving"]
+  },
+  {
     title: "Super Stickman Golf",
     image: "images/Super Stick Golf.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Super%20Stickman%20Golf/",

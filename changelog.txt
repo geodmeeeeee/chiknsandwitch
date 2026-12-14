@@ -5,3 +5,5 @@ Added Minesweeper (requested via form)
 Added Nut Simulator (idk why just did)
 
 Added My Perfect Hotel (unlimited games but no games)
+
+Added Super Star Car (im to poor to buy f1 25)
