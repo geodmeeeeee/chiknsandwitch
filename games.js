@@ -959,6 +959,12 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "Nut Simulator",
+    image: "images/Nut Simulator.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Nut%20Simulator/",
+    tags: ["clicker"]
+  },
+  {
     title: "OvO",
     image: "images/OvO.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/OvO/",

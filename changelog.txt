@@ -1,3 +1,5 @@
 Last Updated Dec 14 2026
 
 Added Minesweeper (requested via form)
+
+Added Nut Simulator (idk why just did)
