@@ -881,6 +881,12 @@ const games = [
     tags: ["driving"]
   },
   {
+    title: "Minesweeper",
+    image: "images/Minesweeper.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Minesweeper/",
+    tags: ["puzzle"]
+  },
+  {
     title: "Mini Paint",
     image: "images/Mini Paint.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Mini%20Paint/",
