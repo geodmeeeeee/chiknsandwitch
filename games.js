@@ -947,6 +947,12 @@ const games = [
     tags: ["simulation"]
   },
   {
+    title: "My Perfect Hotel",
+    image: "images/My Perfect Hotel.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/My%20Perfect%20Hotel/",
+    tags: ["simulation"]
+  },
+  {
     title: "Ninja VS Evilcorp",
     image: "images/Ninja VS Evilcorp.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Ninja%20VS%20Evilcorp/",
