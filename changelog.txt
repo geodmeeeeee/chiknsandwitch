@@ -4,3 +4,5 @@ Added GTA 3 (special request)
 
 Fixed the order dadish appears in the browse (ig people dont like how it was before)
 
+Changed the name of battle for dream island to battle for dream island again 
+
