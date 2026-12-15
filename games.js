@@ -629,6 +629,12 @@ const games = [
     tags: ["horror"]
   },
   {
+    title: "Grand Theft Auto 3",
+    image: "images/GTA 3.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/GTA%203/",
+    tags: ["driving","fps"]
+  },
+  {
     title: "Granny 2",
     image: "images/Granny 2.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Granny%202/",
