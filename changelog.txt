@@ -4,6 +4,8 @@ Added GTA 3 (special request)
 
 Removed my perfect hotel (broken asf and i dont care about fixing it)
 
+Removed stardew valley (to many issues loading it)
+
 Fixed the order dadish appears in the browse (ig people dont like how it was before)
 
 Changed the name of battle for dream island to battle for dream island again 

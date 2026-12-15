@@ -1175,12 +1175,6 @@ const games = [
     tags: ["sports"]
   },
   {
-    title: "Stardew Valley",
-    image: "images/Stardew Valley.jpg",
-    url: "https://geodmeeeeee.github.io/crabfish/Stardew%20Valley/",
-    tags: ["simulation"]
-  },
-  {
     title: "Stickman Hook",
     image: "images/Stickman Hook.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Stickman%20Hook/",
