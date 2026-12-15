@@ -1218,6 +1218,12 @@ const games = [
     tags: ["sports"]
   },
   {
+    title: "Tetris",
+    image: "images/Tetris.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Tetris/",
+    tags: ["simulation"]
+  },
+  {
     title: "Tube Jumpers",
     image: "images/Tube Jumpers.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Tube%20Jumpers/index.html",
