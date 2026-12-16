@@ -291,16 +291,16 @@ const games = [
     url: "https://geodmeeeeee.github.io/crabfish/Brotato/",
     tags: ["simulation"]
   },
+    {
+    title: "Cactus McCoy",
+    image: "images/Cactus McCoy.jpg",
+    url: "https://geodmeeeeee.github.io/awfawfafw/Cactus%20McCoy/",
+    tags: ["platformer"]
+  },
   {
     title: "Cactus McCoy 2",
     image: "images/Cactus McCoy 2.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Cactus%20McCoy%202/",
-    tags: ["platformer"]
-  },
-  {
-    title: "Cactus McCoy",
-    image: "images/Cactus McCoy.jpg",
-    url: "https://geodmeeeeee.github.io/awfawfafw/Cactus%20McCoy/",
     tags: ["platformer"]
   },
   {
@@ -525,6 +525,12 @@ const games = [
     url: "https://geodmeeeeee.github.io/awfawfafw/Find%20The%20Needle/",
     tags: ["simulation"]
   },
+   {
+    title: "Fireboy And Watergirl In The Forest Temple",
+    image: "images/Fireboy And Watergirl In The Forest Temple.jpg",
+    url: "https://geodmeeeeee.github.io/crabfish/Fireboy%20And%20Watergirl%20In%20The%20Forest%20Temple/",
+    tags: ["platformer","multiplayer"]
+  },
   {
     title: "Fireboy And Watergirl 2 Light Temple",
     image: "images/Fireboy And Watergirl 2 Light Temple.jpg",
@@ -535,12 +541,6 @@ const games = [
     title: "Fireboy And Watergirl 3 Ice Temple",
     image: "images/Fireboy And Watergirl 3 Ice Temple.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Fireboy%20And%20Watergirl%203%20Ice%20Temple/",
-    tags: ["platformer","multiplayer"]
-  },
-  {
-    title: "Fireboy And Watergirl In The Forest Temple",
-    image: "images/Fireboy And Watergirl In The Forest Temple.jpg",
-    url: "https://geodmeeeeee.github.io/crabfish/Fireboy%20And%20Watergirl%20In%20The%20Forest%20Temple/",
     tags: ["platformer","multiplayer"]
   },
   {
@@ -683,15 +683,15 @@ const games = [
     tags: ["puzzle"]
   },
   {
-    title: "Henry Stickman Infiltrating The Airship",
-    image: "images/Henry Stickman Infiltrating The Airship.jpg",
-    url: "https://geodmeeeeee.github.io/crabfish/Henry%20Stickman%20Infiltrating%20The%20Airship/",
-    tags: ["puzzle"]
-  },
-  {
     title: "Henry Stickman Stealing The Diamond",
     image: "images/Henry Stickman Stealing The Diamond.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Henry%20Stickman%20Stealing%20The%20Diamond/",
+    tags: ["puzzle"]
+  },
+  {
+    title: "Henry Stickman Infiltrating The Airship",
+    image: "images/Henry Stickman Infiltrating The Airship.jpg",
+    url: "https://geodmeeeeee.github.io/crabfish/Henry%20Stickman%20Infiltrating%20The%20Airship/",
     tags: ["puzzle"]
   },
   {
