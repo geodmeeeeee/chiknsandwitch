@@ -5,3 +5,5 @@ changed order some games were listed
 Added Hextris
 
 Added Stacktris 
+
+Added Karlson 

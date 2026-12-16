@@ -833,6 +833,12 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "Karlson",
+    image: "images/Karlson.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Karlson/",
+    tags: ["platformer"]
+  },
+  {
     title: "Kill Ice Age Baby Adventure 2",
     image: "images/Kill Ice Age Baby Adventure 2.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Kill%20Ice%20Age%20Baby%20Adventure%202/",
