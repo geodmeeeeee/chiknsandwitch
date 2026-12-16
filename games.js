@@ -1187,6 +1187,12 @@ const games = [
     tags: ["sports"]
   },
   {
+    title: "Stacktris",
+    image: "images/Stacktris.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Stacktris/",
+    tags: ["simulation"]
+  },
+  {
     title: "Stickman Hook",
     image: "images/Stickman Hook.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Stickman%20Hook/",
