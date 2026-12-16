@@ -1012,6 +1012,12 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "Nitro.car",
+    image: "images/Nitro.car.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Nitro.car/",
+    tags: ["driving"]
+  },
+  {
     title: "Noob Steve Parkour",
     image: "images/Noob Steve Parkour.jpg",
     url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Noob%20Steve%20Parkour/",
