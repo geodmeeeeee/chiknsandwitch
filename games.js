@@ -591,7 +591,12 @@ const games = [
     url: "https://geodmeeeeee.github.io/crabfish/Fruit%20Ninja/",
     tags: ["clicker"]
   },
-
+  {
+    title: "Funny Battle 2",
+    image: "images/Funny Battle 2.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Funny%20Battle%202",
+    tags: ["sandbox"]
+  },
   {
     title: "Funny Shooter",
     image: "images/Funny Shooter.jpg",
