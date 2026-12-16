@@ -808,6 +808,12 @@ const games = [
     tags: ["clicker"]
   },
   {
+    title: "Idle Mining Empire",
+    image: "images/Idle Mining Empier.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Idle%20Mining%20Empire/",
+    tags: ["simulator"]
+  },
+  {
     title: "Idian Truck Simulator 3D",
     image: "images/Indian Truck Simulator 3D.jpg",
     url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Indian%20Truck%20Simulator/",
