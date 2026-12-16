@@ -184,6 +184,12 @@ const games = [
     tags: ["simulation"]
   },
   {
+    title: "Big Shot Boxing",
+    image: "images/Big Shot Boxing.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Big%20Shot%20Boxing/",
+    tags: ["sports"]
+  },
+  {
     title: "Bitlife",
     image: "images/Bitlife.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Bitlife/",
