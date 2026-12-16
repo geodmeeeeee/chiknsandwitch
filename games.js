@@ -701,6 +701,12 @@ const games = [
     tags: ["racing"]
   },
   {
+    title: "Hextris",
+    image: "images/Hextris.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Hextris/",
+    tags: ["puzzle"]
+  },
+  {
     title: "Highway Bike Simulator",
     image: "images/Highway Bike Simulator.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Highway%20Bike%20Simulator/",

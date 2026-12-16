@@ -2,3 +2,4 @@ Last Updated Dec 15 2026
 
 changed order some games were listed
 
+Added Hextris (Game)
