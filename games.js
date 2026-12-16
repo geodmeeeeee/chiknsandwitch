@@ -124,6 +124,12 @@ const games = [
     tags: ["strategy"]
   },
   {
+    title: "Alien Hominid",
+    image: "images/Alien Hominid.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Ailen%20Hominid/",
+    tags: ["fighting"]
+  },
+  {
     title: "Bacon May Die",
     image: "images/Bacon May Die.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Bacon%20May%20Die/",
@@ -806,6 +812,12 @@ const games = [
     image: "images/Idle Football Manager.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Idle%20Football%20Manager/",
     tags: ["clicker"]
+  },
+  {
+    title: "Idle Lumber Inc",
+    image: "images/Idle Lumber Inc.jpg",
+    url: "https://geodmeeeeee.github.io/crabfish/Idle%20Football%20Manager/",
+    tags: ["simulator"]
   },
   {
     title: "Idle Mining Empire",
