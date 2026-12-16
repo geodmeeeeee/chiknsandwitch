@@ -1137,6 +1137,12 @@ const games = [
     image: "images/Run 3.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Run%203/",
     tags: ["platformer"]
+  }, 
+  {
+    title: "Sandboxels",
+    image: "images/Sandboxels.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Sandboxels/",
+    tags: ["sandbox"]
   },  
   {
     title: "Sensory Overload",
