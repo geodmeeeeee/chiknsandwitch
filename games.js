@@ -502,6 +502,12 @@ const games = [
     tags: ["simulation"]
   },
   {
+    title: "Eagle Ride",
+    image: "images/Eagle Ride.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Eagle%20Ride/",
+    tags: ["simulation"]
+  },
+  {
     title: "Eggy Car",
     image: "images/Eggy Car.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Eggy%20Car/",
