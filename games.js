@@ -346,6 +346,12 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "CircloO",
+    image: "images/CircloO.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/CircloO/",
+    tags: ["platformer"]
+  },
+  {
     title: "Cluster Rush",
     image: "images/Cluster Rush.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Cluster%20Rush/",
