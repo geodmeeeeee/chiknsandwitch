@@ -24,6 +24,8 @@ Added Snow Rider 3D (special Request)
 
 Added Friday Night Funkin (special Request)
 
+fixed browser warning text
+
 
 
 
