@@ -816,7 +816,7 @@ const games = [
   {
     title: "Idle Lumber Inc",
     image: "images/Idle Lumber Inc.jpg",
-    url: "https://geodmeeeeee.github.io/crabfish/Idle%20Football%20Manager/",
+    url: "https://geodmeeeeee.github.io/yidwr/Idle%20Lumber%20Inc/",
     tags: ["simulator"]
   },
   {
