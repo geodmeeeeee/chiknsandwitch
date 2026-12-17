@@ -13,13 +13,13 @@ const games = [
       title: "Minecraft",
     image: "images/Minecraft.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Minecraft/",
-    tags: ["sandbox", "multiplayer"]
+    tags: ["sandbox"]
   },
   {
     title: "1 on 1 Soccer",
     image: "images/1 on 1 Soccer.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/1%20on%201%20Soccer/",
-    tags: ["sports", "multiplayer"]
+    tags: ["sports"]
   },
   {
     title: "2 Minute Football",
@@ -596,6 +596,12 @@ const games = [
     image:"images/Free Rider Jumps.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Free%20Rider%20Jumps/",
     tags: ["driving"]
+  },
+  {
+    title: "Friday Night Funkin",
+    image:"images/Friday Night Funkin.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Friday%20Night%20Funkin/",
+    tags: ["rythem"]
   },
   {
     title: "Fruit Ninja",
