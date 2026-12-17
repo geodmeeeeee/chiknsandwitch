@@ -1054,6 +1054,11 @@ const games = [
     url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Snail%20Bob%202/",
   },
   {
+    title: "Snow Rider 3D",
+    image: "images/Snow Rider 3D.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Snow%20Rider%203D/",
+  },
+  {
     title: "Space Waves",
     image: "images/Space Waves.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Space%20Waves/",
