@@ -884,6 +884,11 @@ const games = [
     url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Noob%20Steve%20Parkour/",
   },
   {
+    title: "Nubbys Number Factory",
+    image: "images/Nubbys Number Factory.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Nubbys%20Number%20Factory/",
+  },
+  {
     title: "Nut Simulator",
     image: "images/Nut Simulator.jpg",
     url: "https://geodmeeeeee.github.io/yidwr/Nut%20Simulator/",
