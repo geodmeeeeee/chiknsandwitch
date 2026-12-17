@@ -34,6 +34,7 @@ const batteryFill = document.getElementById("batteryFill");
 const clockEnabled = document.getElementById("clockEnabled");
 const militaryTime = document.getElementById("militaryTime");
 const batteryEnabled = document.getElementById("batteryEnabled");
+const disableBrowserWarning = document.getElementById("disableBrowserWarning");
 const gamesPerPage = 24;
 const mostPopularGameTitles = [
   "Minecraft",
@@ -505,16 +506,26 @@ function isChromeBrowser() {
 }
 
 function showBrowserWarning() {
-  if (isChromeBrowser()) return;
+  if (disableBrowserWarning.checked || isChromeBrowser()) return;
 
   browserWarning.hidden = false;
-  requestAnimationFrame(() => browserWarning.classList.add("is-visible"));
-  window.setTimeout(() => {
+  showBrowserWarning.frame = requestAnimationFrame(() => browserWarning.classList.add("is-visible"));
+  showBrowserWarning.timeout = window.setTimeout(() => {
     browserWarning.classList.remove("is-visible");
-    window.setTimeout(() => {
+    showBrowserWarning.hideTimeout = window.setTimeout(() => {
       browserWarning.hidden = true;
     }, 220);
   }, 5000);
+}
+
+function hideBrowserWarning() {
+  window.cancelAnimationFrame(showBrowserWarning.frame);
+  window.clearTimeout(showBrowserWarning.timeout);
+  window.clearTimeout(showBrowserWarning.hideTimeout);
+  browserWarning.classList.remove("is-visible");
+  showBrowserWarning.hideTimeout = window.setTimeout(() => {
+    browserWarning.hidden = true;
+  }, 220);
 }
 
 updatePopup.addEventListener("animationend", event => {
@@ -579,9 +590,14 @@ reduceMotion.addEventListener("change", () => setReducedMotion(reduceMotion.chec
 clockEnabled.checked = localStorage.getItem("clockEnabled") !== "false";
 militaryTime.checked = localStorage.getItem("militaryTime") === "true";
 batteryEnabled.checked = localStorage.getItem("batteryEnabled") !== "false";
+disableBrowserWarning.checked = localStorage.getItem("disableBrowserWarning") === "true";
 clockEnabled.addEventListener("change", () => setClockPreference(clockEnabled.checked));
 militaryTime.addEventListener("change", () => setMilitaryTimePreference(militaryTime.checked));
 batteryEnabled.addEventListener("change", () => setBatteryPreference(batteryEnabled.checked));
+disableBrowserWarning.addEventListener("change", () => {
+  localStorage.setItem("disableBrowserWarning", String(disableBrowserWarning.checked));
+  if (disableBrowserWarning.checked) hideBrowserWarning();
+});
 syncStatusToggles();
 gamePlayerClose.addEventListener("click", () => closeGamePlayer());
 gameOpenNewTab.addEventListener("click", () => {
