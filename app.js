@@ -5,12 +5,6 @@ const darkMode = document.getElementById("darkMode");
 const reduceMotion = document.getElementById("reduceMotion");
 const search = document.getElementById("search");
 const emptyState = document.getElementById("emptyState");
-const filterToggle = document.getElementById("filterToggle");
-const filterPanel = document.getElementById("filterPanel");
-const filterOptions = document.getElementById("filterOptions");
-const clearFilters = document.getElementById("clearFilters");
-const filterClose = document.getElementById("filterClose");
-const filterDone = document.getElementById("filterDone");
 const gamePlayer = document.getElementById("gamePlayer");
 const gamePlayerTitle = document.getElementById("gamePlayerTitle");
 const gamePlayerClose = document.getElementById("gamePlayerClose");
@@ -201,10 +195,9 @@ function escapeHtml(value) {
   }[char]));
 }
 
-function card(game, index, animationType = "", includeTags = true) {
+function card(game, index, animationType = "") {
   const title = escapeHtml(game.title);
   const url = escapeHtml(game.url || "#");
-  const tags = Array.isArray(game.tags) ? game.tags : [];
   const delay = animationType === "page"
     ? Math.min((index % gamesPerPage) * 16, 192)
     : Math.min(index * 45, 540);
@@ -220,7 +213,6 @@ function card(game, index, animationType = "", includeTags = true) {
     <a class="game-card" href="${url}" data-game-url="${url}" data-game-title="${title}" aria-label="Play ${title}">
       <div${animation}>${image}</div>
       <h2 class="game-title">${title}</h2>
-      ${includeTags && tags.length ? `<div class="game-tags">${tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>` : ""}
     </a>
   `;
 }
@@ -376,15 +368,11 @@ function getSearchScore(title, rawQuery) {
 
 function filterGames() {
   const query = normalizeSearchText(search.value);
-  const selectedTags = [...filterOptions.querySelectorAll("input:checked")].map(input => input.value);
 
   currentPage = 1;
   const matches = games
     .map(game => ({ game, score: getSearchScore(game.title, query) }))
-    .filter(({ game, score }) =>
-      score >= 0 &&
-      (selectedTags.length === 0 || selectedTags.some(tag => (game.tags || []).includes(tag)))
-    )
+    .filter(({ score }) => score >= 0)
     .sort((first, second) => second.score - first.score)
     .map(({ game }) => game);
 
@@ -441,24 +429,6 @@ function syncFullscreenButton() {
   const label = isFullscreen ? "Exit fullscreen" : "Enter fullscreen";
   gameFullscreen.setAttribute("aria-label", label);
   gameFullscreen.title = label;
-}
-
-function buildFilterOptions() {
-  const tags = [...new Set(games.flatMap(game => Array.isArray(game.tags) ? game.tags : []))]
-    .sort((first, second) => first.localeCompare(second));
-
-  filterOptions.innerHTML = tags.map(tag => `
-    <label class="filter-option">
-      <input type="checkbox" value="${escapeHtml(tag)}">
-      <span>${escapeHtml(tag)}</span>
-    </label>
-  `).join("");
-}
-
-function setFilterPanelOpen(isOpen) {
-  if (isOpen && !filterPanel.open) filterPanel.showModal();
-  if (!isOpen) closeDialog(filterPanel);
-  filterToggle.setAttribute("aria-expanded", String(isOpen));
 }
 
 function handleGameClick(event) {
@@ -650,27 +620,6 @@ pageInput.addEventListener("keydown", event => {
   if (!pageInput.reportValidity()) return;
   goToPage(Number(pageInput.value));
 });
-filterToggle.addEventListener("click", () => {
-  setFilterPanelOpen(!filterPanel.open);
-});
-filterOptions.addEventListener("change", filterGames);
-clearFilters.addEventListener("click", () => {
-  filterOptions.querySelectorAll("input:checked").forEach(input => { input.checked = false; });
-  filterGames();
-});
-filterClose.addEventListener("click", () => setFilterPanelOpen(false));
-filterDone.addEventListener("click", () => setFilterPanelOpen(false));
-filterPanel.addEventListener("click", event => {
-  if (event.target === filterPanel) setFilterPanelOpen(false);
-});
-filterPanel.addEventListener("cancel", event => {
-  event.preventDefault();
-  setFilterPanelOpen(false);
-});
-filterPanel.addEventListener("close", () => {
-  filterToggle.setAttribute("aria-expanded", "false");
-});
-buildFilterOptions();
 updateLocalClock();
 updateBatteryStatus();
 setInterval(updateLocalClock, 1000);

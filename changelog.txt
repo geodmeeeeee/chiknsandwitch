@@ -6,6 +6,10 @@ Fixed Idle Lumber Inc opening to idle football manager
 
 Changed Games in list
 
+Removed the Tags system because it pissed me off
+
+Added Five Nights At Freddys 
+
 Added Friday Night Funkin
 
 
