@@ -1240,6 +1240,11 @@ const games = [
     url: "https://geodmeeeeee.github.io/crabfish/We%20Become%20What%20We%20Behold/",
   },
   {
+    title: "Worlds Hardest Game",
+    image: "images/Worlds Hardest Game.jpg",
+    url: "https://geodmeeeeee.github.io/crabfish/Worlds%20Hardest%20Game/",
+  },
+  {
     title: "Worlds Hardest Game 2",
     image: "images/Worlds Hardest Game 2.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Worlds%20Hardest%20Game%202/",
@@ -1248,11 +1253,6 @@ const games = [
     title: "Worlds Hardest Game 3",
     image: "images/Worlds Hardest Game 3.jpg",
     url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Worlds%20Hardest%20Game%203/",
-  },
-  {
-    title: "Worlds Hardest Game",
-    image: "images/Worlds Hardest Game.jpg",
-    url: "https://geodmeeeeee.github.io/crabfish/Worlds%20Hardest%20Game/",
   },
   {
     title: "Soccer Random",
