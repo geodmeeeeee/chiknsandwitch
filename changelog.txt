@@ -6,6 +6,10 @@ Added a setting to disable the browser warning
 
 Added a low-battery performance warning on Mac
 
+Added up to four game favorites that replace default main-page games in order
+
+Favorite stars are hidden until a game is hovered or focused
+
 fixed idle mining empire icon not loading
 
 Fixed Idle Lumber Inc opening to idle football manager

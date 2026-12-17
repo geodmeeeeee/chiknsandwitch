@@ -37,15 +37,37 @@ const militaryTime = document.getElementById("militaryTime");
 const batteryEnabled = document.getElementById("batteryEnabled");
 const disableBrowserWarning = document.getElementById("disableBrowserWarning");
 const gamesPerPage = 24;
-const mostPopularGameTitles = [
+const maxFavoriteGames = 4;
+const favoritesStorageKey = "favoriteGames";
+const homeDefaultGameTitles = [
   "Minecraft",
   "The Binding Of Issac Repentance",
   "Kour.io",
   "Ultrakill"
 ];
+
+function loadFavoriteGameTitles() {
+  const savedFavorites = localStorage.getItem(favoritesStorageKey);
+  if (!savedFavorites) return [];
+
+  try {
+    const titles = JSON.parse(savedFavorites);
+    if (!Array.isArray(titles) || titles.some(title => typeof title !== "string")) {
+      throw new Error("Saved favorites must be an array of game titles.");
+    }
+    return [...new Set(titles)]
+      .filter(title => games.some(game => game.title.toLowerCase() === title.toLowerCase()))
+      .slice(0, maxFavoriteGames);
+  } catch (error) {
+    console.error("Unable to load saved game favorites.", error);
+    return [];
+  }
+}
+
 let currentPage = 1;
 let filteredGames = games;
 let lowBatteryWarningShown = false;
+let favoriteGameTitles = loadFavoriteGameTitles();
 
 function showView(viewName) {
   const viewOrder = ["settings", "home", "games"];
@@ -202,11 +224,44 @@ function attachImageLoadingState(container) {
 }
 
 function renderHome() {
-  const popularGames = mostPopularGameTitles
+  const favoriteGames = favoriteGameTitles
     .map(title => games.find(game => game.title.toLowerCase() === title.toLowerCase()))
     .filter(Boolean);
-  homeGames.innerHTML = popularGames.map((game, index) => card(game, index)).join("");
+  const favoriteTitles = new Set(favoriteGames.map(game => game.title.toLowerCase()));
+  const defaultGames = homeDefaultGameTitles
+    .map(title => games.find(game => game.title.toLowerCase() === title.toLowerCase()))
+    .filter(Boolean);
+  const remainingDefaultGames = homeDefaultGameTitles
+    .map(title => defaultGames.find(game => game.title.toLowerCase() === title.toLowerCase()))
+    .filter(game => game && !favoriteTitles.has(game.title.toLowerCase()))
+    .slice(favoriteGames.length);
+  const defaultTitles = new Set(homeDefaultGameTitles.map(title => title.toLowerCase()));
+  const otherGames = games.filter(game =>
+    !favoriteTitles.has(game.title.toLowerCase()) && !defaultTitles.has(game.title.toLowerCase())
+  );
+  const quickAccessGames = [
+    ...favoriteGames,
+    ...remainingDefaultGames,
+    ...otherGames.slice(0, maxFavoriteGames - favoriteGames.length - remainingDefaultGames.length)
+  ];
+  homeGames.innerHTML = quickAccessGames.map((game, index) => card(game, index)).join("");
   homeGames.querySelectorAll(".game-image").forEach(container => attachImageLoadingState(container));
+}
+
+function toggleFavoriteGame(title) {
+  const updatedFavorites = [...favoriteGameTitles];
+  const favoriteIndex = updatedFavorites.indexOf(title);
+  if (favoriteIndex === -1) {
+    if (updatedFavorites.length >= maxFavoriteGames) return;
+    updatedFavorites.push(title);
+  } else {
+    updatedFavorites.splice(favoriteIndex, 1);
+  }
+
+  localStorage.setItem(favoritesStorageKey, JSON.stringify(updatedFavorites));
+  favoriteGameTitles = updatedFavorites;
+  render(filteredGames);
+  renderHome();
 }
 
 function setReducedMotion(enabled) {
@@ -233,6 +288,18 @@ function escapeHtml(value) {
 function card(game, index, animationType = "") {
   const title = escapeHtml(game.title);
   const url = escapeHtml(game.url || "#");
+  const isFavorite = favoriteGameTitles.includes(game.title);
+  const favoriteLimitReached = !isFavorite && favoriteGameTitles.length >= maxFavoriteGames;
+  const favoriteButtonLabel = isFavorite
+    ? `Remove ${title} from favorites`
+    : favoriteLimitReached
+      ? `Maximum of ${maxFavoriteGames} favorites reached`
+      : `Add ${title} to favorites`;
+  const favoriteButtonTitle = isFavorite
+    ? "Remove from favorites"
+    : favoriteLimitReached
+      ? `Maximum of ${maxFavoriteGames} favorites reached`
+      : "Add to favorites";
   const delay = animationType === "page"
     ? Math.min((index % gamesPerPage) * 16, 192)
     : Math.min(index * 45, 540);
@@ -245,10 +312,15 @@ function card(game, index, animationType = "") {
     : `<div class="placeholder-art" aria-hidden="true">${["🎮", "🕹️", "👾", "🚀"][index % 4]}</div>`;
 
   return `
-    <a class="game-card" href="${url}" data-game-url="${url}" data-game-title="${title}" aria-label="Play ${title}">
-      <div${animation}>${image}</div>
-      <h2 class="game-title">${title}</h2>
-    </a>
+    <div class="game-card-wrap">
+      <a class="game-card" href="${url}" data-game-url="${url}" data-game-title="${title}" aria-label="Play ${title}">
+        <div${animation}>${image}</div>
+        <h2 class="game-title">${title}</h2>
+      </a>
+      <button class="favorite-toggle${isFavorite ? " is-favorite" : ""}" type="button" data-favorite-title="${title}" aria-label="${favoriteButtonLabel}" aria-pressed="${isFavorite}" title="${favoriteButtonTitle}"${favoriteLimitReached ? " disabled" : ""}>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m12 2.8 2.84 5.75 6.35.92-4.6 4.48 1.09 6.32L12 17.29l-5.68 2.98 1.09-6.32-4.6-4.48 6.35-.92L12 2.8Z"/></svg>
+      </button>
+    </div>
   `;
 }
 
@@ -477,8 +549,19 @@ function handleGameClick(event) {
   openGamePlayer(target.dataset.gameTitle, url);
 }
 
+function handleFavoriteClick(event) {
+  const button = event.target.closest("[data-favorite-title]");
+  if (!button) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+  toggleFavoriteGame(button.dataset.favoriteTitle);
+}
+
 grid.addEventListener("click", handleGameClick, true);
 homeGames.addEventListener("click", handleGameClick, true);
+grid.addEventListener("click", handleFavoriteClick);
+homeGames.addEventListener("click", handleFavoriteClick);
 navigationTabs.forEach(tab => tab.addEventListener("click", () => showView(tab.dataset.view)));
 let currentChangelogHash = "";
 

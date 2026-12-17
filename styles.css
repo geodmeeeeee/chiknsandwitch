@@ -344,17 +344,14 @@ body {
 .home-link-button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 .home-games {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  overflow-x: auto;
+  overflow: visible;
   padding: 3px 3px 12px;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
 }
 
-.home-games::-webkit-scrollbar { display: none; }
-
-.home-games .game-card { flex: 0 0 calc((100% - 54px) / 4); scroll-snap-align: start; }
+.home-games .game-card-wrap { min-width: 0; }
 .home-games .game-title { min-height: 54px; display: grid; place-items: center; }
 
 .home-links {
@@ -896,6 +893,16 @@ body {
 .page-arrow:not(:disabled):hover,
 .page-number:not(.is-current):hover { background: var(--surface-hover); }
 
+.game-card-wrap {
+  position: relative;
+  min-width: 0;
+  transition: transform .18s ease;
+}
+
+.game-card-wrap:hover {
+  transform: translateY(-3px);
+}
+
 .game-card {
   display: block;
   overflow: hidden;
@@ -904,15 +911,71 @@ body {
   cursor: pointer;
   outline: none;
   text-decoration: none;
-  transition: transform .18s ease;
-}
-
-.game-card:hover {
-  transform: translateY(-3px);
 }
 
 .game-card:focus-visible .game-title {
   color: var(--accent);
+}
+
+.favorite-toggle {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: max(8px, calc((100% - 225px) / 2 + 8px));
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  color: var(--muted);
+  box-shadow: 0 2px 6px var(--soft-shadow);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: color .18s ease, transform .18s ease, background .18s ease, opacity .18s ease, visibility .18s ease;
+}
+
+.game-card-wrap:hover .favorite-toggle,
+.game-card-wrap:focus-within .favorite-toggle,
+.favorite-toggle.is-favorite {
+  opacity: 1;
+  visibility: visible;
+}
+
+.favorite-toggle:hover {
+  transform: scale(1.08);
+  color: var(--text);
+}
+
+.favorite-toggle:not(.is-favorite):hover {
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+}
+
+.favorite-toggle.is-favorite {
+  color: #e6b83f;
+}
+
+.favorite-toggle.is-favorite:hover { color: #f0c84f; }
+
+.favorite-toggle svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.favorite-toggle.is-favorite svg { fill: currentColor; }
+
+.favorite-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .game-image {
@@ -1038,8 +1101,7 @@ body {
   .home-heading h1 { font-size: 3rem; }
   .view-heading h1 { font-size: 2rem; }
   .home-section-heading h2 { font-size: 1.2rem; }
-  .home-games { gap: 12px; }
-  .home-games .game-card { flex-basis: calc((100% - 12px) / 2); }
+  .home-games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .home-links { gap: 8px; }
   .home-link-button { min-height: 41px; padding-inline: 11px; font-size: .83rem; }
   .game-grid {
