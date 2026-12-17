@@ -160,6 +160,12 @@ const games = [
     tags: ["platformer"]
   },
   {
+    title: "Basket Bros",
+    image: "images/Basket Bros.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Basket%20Bros/",
+    tags: ["sports"]
+  },
+  {
     title: "Basket Random",
     image: "images/Basket Random.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Basket%20Random/",
