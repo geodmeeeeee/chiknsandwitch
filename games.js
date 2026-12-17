@@ -759,6 +759,11 @@ const games = [
     url: "https://geodmeeeeee.github.io/crabfish/Kill%20Ice%20Age%20Baby%20Adventure%202/",
   },
   {
+    title: "Kindergarten 2",
+    image: "images/Kindergarten 2.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Kindergarten%202/",
+  },
+  {
     title: "Kitchen Gun Game",
     image: "images/Kitchen Gun Game.jpg",
     url: "https://geodmeeeeee.github.io/awfawfafw/Kitchen%20Gun%20Game/",
