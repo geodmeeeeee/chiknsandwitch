@@ -399,6 +399,11 @@ const games = [
     url: "https://geodmeeeeee.github.io/crabfish/Drift%20Boss/",
   },
   {
+    title: "Drift Hunters",
+    image: "images/Drift Hunters.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Drift%20Hunters/",
+  },
+  {
     title: "Drive Mad",
     image: "images/Drive Mad.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Drive%20Mad/",
