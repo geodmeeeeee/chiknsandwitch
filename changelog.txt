@@ -4,6 +4,8 @@ fixed idle mining empire icon not loading
 
 Fixed Idle Lumber Inc opening to idle football manager
 
+Changed Games in list
+
 
 
 
