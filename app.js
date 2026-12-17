@@ -20,6 +20,7 @@ const changelogContent = document.getElementById("changelogContent");
 const changelogUnreadDot = changelogOpen.querySelector(".changelog-unread-dot");
 const updatePopup = document.getElementById("updatePopup");
 const browserWarning = document.getElementById("browserWarning");
+const batteryWarning = document.getElementById("batteryWarning");
 const pagination = document.getElementById("pagination");
 const previousPage = document.getElementById("previousPage");
 const nextPage = document.getElementById("nextPage");
@@ -44,6 +45,7 @@ const mostPopularGameTitles = [
 ];
 let currentPage = 1;
 let filteredGames = games;
+let lowBatteryWarningShown = false;
 
 function showView(viewName) {
   const viewOrder = ["settings", "home", "games"];
@@ -122,6 +124,28 @@ function setBatteryPreference(enabled) {
   syncStatusToggles();
 }
 
+function isMacPlatform() {
+  const platform = navigator.userAgentData?.platform || navigator.platform || "";
+  return /^Mac/i.test(platform) && !(platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function showBatteryWarning() {
+  window.clearTimeout(showBatteryWarning.hideTimeout);
+  batteryWarning.hidden = false;
+  showBatteryWarning.frame = requestAnimationFrame(() => batteryWarning.classList.add("is-visible"));
+  showBatteryWarning.timeout = window.setTimeout(hideBatteryWarning, 5000);
+}
+
+function hideBatteryWarning() {
+  window.cancelAnimationFrame(showBatteryWarning.frame);
+  window.clearTimeout(showBatteryWarning.timeout);
+  window.clearTimeout(showBatteryWarning.hideTimeout);
+  batteryWarning.classList.remove("is-visible");
+  showBatteryWarning.hideTimeout = window.setTimeout(() => {
+    batteryWarning.hidden = true;
+  }, 220);
+}
+
 function updateBatteryStatus() {
   if (!batteryLevel || !batteryFill) return;
 
@@ -138,6 +162,15 @@ function updateBatteryStatus() {
       batteryFill.style.setProperty("--battery-level", String(percent / 100));
       batteryFill.style.setProperty("opacity", battery.charging ? "1" : "0.9");
       batteryFill.setAttribute("aria-label", `Battery ${percent}%`);
+
+      const isLowOnMac = isMacPlatform() && battery.level < 0.2;
+      if (isLowOnMac && !lowBatteryWarningShown) {
+        lowBatteryWarningShown = true;
+        showBatteryWarning();
+      } else if (!isLowOnMac && lowBatteryWarningShown) {
+        lowBatteryWarningShown = false;
+        hideBatteryWarning();
+      }
     };
 
     applyStatus();

@@ -152,6 +152,8 @@ body {
   transform: translate(-50%, 0);
 }
 
+.battery-warning { top: 100px; }
+
 .container {
   width: min(1200px, calc(100% - 40px));
   margin: 0 auto;

@@ -4,6 +4,8 @@ Added a browser compatibility warning for browsers other than Chrome
 
 Added a setting to disable the browser warning
 
+Added a low-battery performance warning on Mac
+
 fixed idle mining empire icon not loading
 
 Fixed Idle Lumber Inc opening to idle football manager
