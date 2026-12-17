@@ -821,7 +821,7 @@ const games = [
   },
   {
     title: "Idle Mining Empire",
-    image: "images/Idle Mining Empier.jpg",
+    image: "images/Idle Mining Empire.jpg",
     url: "https://geodmeeeeee.github.io/yidwr/Idle%20Mining%20Empire/",
     tags: ["simulator"]
   },
