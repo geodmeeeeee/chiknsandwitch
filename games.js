@@ -674,6 +674,11 @@ const games = [
     url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Hollow%20Knight",
   },
   {
+    title: "Hotline Miami",
+    image: "images/Hotline Miami.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Hotline%20Miami/",
+  },
+  {
     title: "House Of Hazards",
     image: "images/House Of Hazards.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/House%20Of%20Hazards/",

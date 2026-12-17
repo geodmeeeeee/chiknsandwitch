@@ -10,6 +10,8 @@ Removed the Tags system because it pissed me off
 
 Added Five Nights At Freddys 
 
+Added Hotline Miami
+
 Added Friday Night Funkin
 
 
