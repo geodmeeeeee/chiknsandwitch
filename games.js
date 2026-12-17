@@ -349,6 +349,11 @@ const games = [
     url: "https://geodmeeeeee.github.io/crabfish/Crossy%20Road/",
   },
   {
+    title: "CSGO Clicker",
+    image: "images/CSGO Clicker.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/CSGO%20Clicker/",
+  },
+  {
     title: "Cyber Cars Punk Racing",
     image: "images/Cyber Cars Punk Racing.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Cyber%20Cars%20Punk%20Racing/",
