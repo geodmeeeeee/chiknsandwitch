@@ -19,6 +19,7 @@ const changelogStatus = document.getElementById("changelogStatus");
 const changelogContent = document.getElementById("changelogContent");
 const changelogUnreadDot = changelogOpen.querySelector(".changelog-unread-dot");
 const updatePopup = document.getElementById("updatePopup");
+const browserWarning = document.getElementById("browserWarning");
 const pagination = document.getElementById("pagination");
 const previousPage = document.getElementById("previousPage");
 const nextPage = document.getElementById("nextPage");
@@ -494,6 +495,28 @@ function hideUpdatePopup() {
   updatePopup.classList.add("is-hiding");
 }
 
+function isChromeBrowser() {
+  const brands = navigator.userAgentData?.brands;
+  if (brands) return brands.some(({ brand }) => brand === "Google Chrome");
+
+  return /Chrome\//.test(navigator.userAgent)
+    && !/(Edg|OPR|SamsungBrowser|Vivaldi|YaBrowser)\//.test(navigator.userAgent)
+    && !navigator.brave;
+}
+
+function showBrowserWarning() {
+  if (isChromeBrowser()) return;
+
+  browserWarning.hidden = false;
+  requestAnimationFrame(() => browserWarning.classList.add("is-visible"));
+  window.setTimeout(() => {
+    browserWarning.classList.remove("is-visible");
+    window.setTimeout(() => {
+      browserWarning.hidden = true;
+    }, 220);
+  }, 5000);
+}
+
 updatePopup.addEventListener("animationend", event => {
   if (event.animationName === "update-popup-out") {
     updatePopup.hidden = true;
@@ -625,5 +648,6 @@ updateBatteryStatus();
 setInterval(updateLocalClock, 1000);
 render(games, "pop");
 renderHome();
+showBrowserWarning();
 checkChangelogUpdate();
 
