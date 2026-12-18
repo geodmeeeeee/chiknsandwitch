@@ -304,6 +304,11 @@ const games = [
     url: "https://geodmeeeeee.github.io/yidwr/CircloO/",
   },
   {
+    title: "CircloO 2",
+    image: "images/CircloO 2.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/CircloO%202/",
+  },
+  {
     title: "Cluster Rush",
     image: "images/Cluster Rush.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Cluster%20Rush/",
