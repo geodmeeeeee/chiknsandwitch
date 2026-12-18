@@ -816,11 +816,24 @@ body {
 .announcement-dialog[open] {
   display: flex;
   flex-direction: column;
+  animation: announcement-pop-in 360ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
 .announcement-dialog::backdrop {
   background: rgba(0, 0, 0, .56);
   backdrop-filter: blur(3px);
+  animation: announcement-backdrop-in 280ms ease-out both;
+}
+
+@keyframes announcement-pop-in {
+  0% { opacity: 0; transform: translateY(22px) scale(.94); }
+  68% { opacity: 1; transform: translateY(-3px) scale(1.015); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes announcement-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .announcement-dialog h2 {
@@ -901,6 +914,8 @@ body {
 
   .update-popup.is-visible,
   .update-popup.is-hiding,
+  .announcement-dialog[open],
+  .announcement-dialog::backdrop,
   .changelog-dialog[open],
   .changelog-dialog.is-closing,
   .changelog-dialog::backdrop,

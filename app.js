@@ -8,7 +8,6 @@ const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: redu
 const snowfall = document.getElementById("snowfall");
 const search = document.getElementById("search");
 const searchToolbar = document.querySelector(".search-toolbar");
-const searchLights = document.querySelector(".search-christmas-lights");
 const searchLightBulbs = [...document.querySelectorAll(".search-christmas-lights > span")];
 const searchLightStates = searchLightBulbs.map((bulb, index) => ({
   bulb,
@@ -901,36 +900,68 @@ gameFullscreen.addEventListener("click", async () => {
 document.addEventListener("fullscreenchange", syncFullscreenButton);
 
 search.addEventListener("input", filterGames);
-if (searchToolbar && searchLights && searchLightBulbs.length) {
+if (searchToolbar && searchLightBulbs.length) {
   let lastPointerX = null;
 
-  searchToolbar.addEventListener("pointermove", event => {
-    if (event.pointerType === "touch" || !canAnimateSearchLights()) return;
+  function findNearbySearchLight(clientX, clientY) {
+    let nearestState = null;
+    let nearestDistance = 32;
 
+    searchLightStates.forEach(state => {
+      const bulb = state.bulb.querySelector("i");
+      if (!bulb) return;
+
+      const bounds = bulb.getBoundingClientRect();
+      const distanceX = Math.max(bounds.left - clientX, 0, clientX - bounds.right);
+      const distanceY = Math.max(bounds.top - clientY, 0, clientY - bounds.bottom);
+      const distance = Math.hypot(distanceX, distanceY);
+      if (distance < nearestDistance) {
+        nearestDistance = distance;
+        nearestState = state;
+      }
+    });
+
+    return nearestState
+      ? { state: nearestState, influence: 1 - nearestDistance / 32 }
+      : null;
+  }
+
+  function nudgeSearchLight(state, pointerDelta, influence) {
+    const angle = state.angle - pointerDelta * .018 * influence;
+    state.angle = Math.max(-1.05, Math.min(1.05, angle));
+    const velocity = state.velocity - pointerDelta * .09 * influence;
+    state.velocity = Math.max(-5, Math.min(5, velocity));
+    state.bulb.style.setProperty("--swing-angle", `${state.angle}rad`);
+    startSearchLightSimulation();
+  }
+
+  document.addEventListener("pointermove", event => {
     const pointerMovement = lastPointerX === null
       ? event.movementX
       : event.clientX - lastPointerX;
     lastPointerX = event.clientX;
-    if (!Number.isFinite(pointerMovement) || pointerMovement === 0) return;
+
+    if ((event.pointerType === "touch" && event.buttons === 0)
+      || !canAnimateSearchLights()
+      || !Number.isFinite(pointerMovement)
+      || pointerMovement === 0) return;
+
+    const nearbyLight = findNearbySearchLight(event.clientX, event.clientY);
+    if (!nearbyLight) return;
 
     const pointerDelta = Math.max(-36, Math.min(36, pointerMovement));
-    const lightsBounds = searchLights.getBoundingClientRect();
-    searchLightStates.forEach(state => {
-      const anchorX = lightsBounds.left + state.bulb.offsetLeft + state.bulb.offsetWidth / 2;
-      const distance = Math.abs(event.clientX - anchorX);
-      const influence = Math.exp(-.5 * (distance / 70) ** 2);
-      const angle = state.angle - pointerDelta * .012 * influence;
-      state.angle = Math.max(-1.05, Math.min(1.05, angle));
-      const velocity = state.velocity - pointerDelta * .065 * influence;
-      state.velocity = Math.max(-5, Math.min(5, velocity));
-      state.bulb.style.setProperty("--swing-angle", `${state.angle}rad`);
-    });
-
-    startSearchLightSimulation();
+    nudgeSearchLight(nearbyLight.state, pointerDelta, nearbyLight.influence);
   });
 
-  searchToolbar.addEventListener("pointerleave", () => {
-    lastPointerX = null;
+  document.addEventListener("pointerdown", event => {
+    if (!canAnimateSearchLights()) return;
+
+    const nearbyLight = findNearbySearchLight(event.clientX, event.clientY);
+    if (!nearbyLight) return;
+
+    lastPointerX = event.clientX;
+    const tapDirection = nearbyLight.state.angle > 0 ? 1 : -1;
+    nudgeSearchLight(nearbyLight.state, tapDirection * 12, nearbyLight.influence);
   });
 }
 reducedMotionPreference.addEventListener("change", event => {
