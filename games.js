@@ -949,6 +949,11 @@ const games = [
     url: "https://geodmeeeeee.github.io/crabfish/Parking%20Fury%202/",
   },
   {
+    title: "Pico VS Bear",
+    image: "images/Pico VS Bear.jpg",
+    url: "https://geodmeeeeee.github.io/yidwr/Pico%20VS%20Bear/",
+  },
+  {
     title: "Plants VS Zombies",
     image: "images/Plants VS Zombies.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Plants%20VS%20Zombies/",

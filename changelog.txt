@@ -5,6 +5,8 @@ Fixed Papas Cheeseria Icon
 
 Added Warnings for nubbys number factory
 
+Added Pico VS Bear
+
 
 
 
