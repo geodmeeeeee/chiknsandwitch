@@ -1074,6 +1074,16 @@ const games = [
     url: "https://geodmeeeeee.github.io/yidwr/Snow%20Rider%203D/",
   },
   {
+    title: "Soccer Random",
+    image: "images/Soccer Random.jpg",
+    url: "https://geodmeeeeee.github.io/crabfish/Soccer%20Random/index.html"
+  },
+  {
+    title: "Soccer Skills Euro Cup",
+    image: "images/Soccer Skills Euro Cup.jpg",
+    url: "https://geodmeeeeee.github.io/gmams/Soccer%20Skills%20Euro%20Cup/"
+  },
+  {
     title: "Space Waves",
     image: "images/Space Waves.jpg",
     url: "https://geodmeeeeee.github.io/crabfish/Space%20Waves/",
@@ -1268,10 +1278,5 @@ const games = [
     title: "Worlds Hardest Game 3",
     image: "images/Worlds Hardest Game 3.jpg",
     url: "https://geodmeeeeee.github.io/silver-octo-fortnight/Worlds%20Hardest%20Game%203/",
-  },
-  {
-    title: "Soccer Random",
-    image: "images/Soccer Random.jpg",
-    url: "https://geodmeeeeee.github.io/crabfish/Soccer%20Random/index.html"
   }
 ];
