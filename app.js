@@ -91,21 +91,39 @@ let lastSearchLightFrameTime = 0;
 function initializeSnowfall() {
   if (!snowfall) return;
 
-  const flakes = document.createDocumentFragment();
-  for (let index = 0; index < 44; index += 1) {
-    const flake = document.createElement("span");
-    const duration = 9 + Math.random() * 12;
-    flake.className = "snowflake";
-    flake.style.setProperty("--left", `${Math.random() * 100}%`);
-    flake.style.setProperty("--size", `${2 + Math.random() * 4}px`);
-    flake.style.setProperty("--opacity", `${.28 + Math.random() * .58}`);
-    flake.style.setProperty("--drift", `${Math.round(Math.random() * 120 - 60)}px`);
-    flake.style.setProperty("--duration", `${duration}s`);
-    flake.style.setProperty("--delay", `${-Math.random() * duration}s`);
-    flakes.append(flake);
-  }
-  snowfall.append(flakes);
+  const width = Math.max(window.innerWidth, 1);
+  const height = Math.max(window.innerHeight, 1);
+  const layers = [
+    { count: 700, size: 1, speed: 40, opacity: .58 },
+    { count: 200, size: 2, speed: 20, opacity: .72 },
+    { count: 100, size: 3, speed: 40 / 3, opacity: .86 }
+  ];
+  const stars = document.createDocumentFragment();
+
+  layers.forEach(({ count, size, speed, opacity }) => {
+    const layer = document.createElement("div");
+    const duration = height / speed;
+    const shadows = Array.from({ length: count }, () =>
+      `${Math.floor(Math.random() * width)}px ${Math.floor(Math.random() * height)}px #fff`
+    );
+
+    layer.className = "snowfall-stars-layer";
+    layer.style.setProperty("--star-size", `${size}px`);
+    layer.style.setProperty("--star-opacity", opacity);
+    layer.style.setProperty("--star-shadows", shadows.join(","));
+    layer.style.setProperty("--fall-duration", `${duration}s`);
+    layer.style.setProperty("--fall-delay", `${-Math.random() * duration}s`);
+    stars.append(layer);
+  });
+
+  snowfall.replaceChildren(stars);
 }
+
+let snowfallResizeTimeout = null;
+window.addEventListener("resize", () => {
+  window.clearTimeout(snowfallResizeTimeout);
+  snowfallResizeTimeout = window.setTimeout(initializeSnowfall, 150);
+}, { passive: true });
 
 function showView(viewName) {
   const viewOrder = ["settings", "home", "games"];
@@ -415,7 +433,7 @@ function card(game, index, animationType = "") {
     : ` class="game-image"`;
 
   const image = game.image
-    ? `<img src="${escapeHtml(game.image)}" alt="" loading="lazy"><span class="loading-spinner" aria-hidden="true"></span>`
+    ? `<img src="${escapeHtml(game.image)}" alt="" loading="lazy"><svg viewBox="0 0 16 16" class="windows-loading-spinner" aria-hidden="true"><circle r="7" cy="8" cx="8"></circle></svg>`
     : `<div class="placeholder-art" aria-hidden="true">${["🎮", "🕹️", "👾", "🚀"][index % 4]}</div>`;
 
   return `

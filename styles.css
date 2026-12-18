@@ -172,24 +172,35 @@ body {
 
 :root.reduce-motion .snowfall { display: none; }
 
-.snowflake {
+/* From Uiverse.io by amir_6539 - https://uiverse.io/amir_6539/red-duck-82
+   MIT License, Copyright (c) amir_6539 (Amir_Code_09)
+*/
+.snowfall-stars-layer {
   position: absolute;
   top: 0;
-  left: var(--left);
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0, #eaf5ff 48%, #c7ddf2 100%);
-  box-shadow: 0 0 7px rgba(220, 239, 255, .62);
-  opacity: var(--opacity);
-  animation: snowfall-fall var(--duration) linear var(--delay) infinite;
+  left: 0;
+  width: var(--star-size);
+  height: var(--star-size);
+  background: transparent;
+  box-shadow: var(--star-shadows);
+  opacity: var(--star-opacity);
+  animation: snowfall-stars-fall var(--fall-duration) linear var(--fall-delay) infinite;
 }
 
-@keyframes snowfall-fall {
-  0% { transform: translate3d(0, -8vh, 0); }
-  35% { transform: translate3d(var(--drift), 30vh, 0); }
-  70% { transform: translate3d(0, 68vh, 0); }
-  100% { transform: translate3d(var(--drift), 108vh, 0); }
+.snowfall-stars-layer::after {
+  content: "";
+  position: absolute;
+  top: -100vh;
+  left: 0;
+  width: var(--star-size);
+  height: var(--star-size);
+  background: transparent;
+  box-shadow: var(--star-shadows);
+}
+
+@keyframes snowfall-stars-fall {
+  from { transform: translateY(0); }
+  to { transform: translateY(100vh); }
 }
 
 .update-popup {
@@ -1070,18 +1081,41 @@ body {
   transition: opacity .2s ease, visibility .2s ease;
 }
 
-.loading-spinner {
-  width: 44px;
-  height: 44px;
-  border: 3px solid rgba(255, 255, 255, .2);
-  border-top-color: #f2f4f5;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
+/* From Uiverse.io by Siyu1017 - https://uiverse.io/Siyu1017/old-goat-8
+   MIT License, Copyright (c) Siyu1017 (史萊姆奶茶)
+*/
+.windows-loading-spinner {
+  display: block;
+  box-sizing: border-box;
+  width: 3rem;
+  height: 3rem;
+  padding: 2px;
+  overflow: visible;
 }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+.windows-loading-spinner > circle {
+  stroke: #fff;
+  fill: none;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  transform-origin: 50% 50%;
+  transition: all .2s ease-in-out;
+  animation: 2s linear 0s infinite normal none running windows-loading-spinner-rotation;
+}
+
+@keyframes windows-loading-spinner-rotation {
+  0% {
+    stroke-dasharray: .01px, 43.97px;
+    transform: rotate(0);
+  }
+  50% {
+    stroke-dasharray: 21.99px, 21.99px;
+    transform: rotate(450deg);
+  }
+  100% {
+    stroke-dasharray: .01px, 43.97px;
+    transform: rotate(1080deg);
+  }
 }
 
 .game-player-frame iframe {
@@ -1337,17 +1371,16 @@ body {
   animation: shimmer-sweep 1.1s ease-in-out infinite;
 }
 
-.game-image .loading-spinner {
+.game-image .windows-loading-spinner {
   position: absolute;
   inset: 50% auto auto 50%;
   width: 22px;
   height: 22px;
   margin: -11px 0 0 -11px;
-  border-width: 2px;
   opacity: 0;
 }
 
-.game-image.is-loading .loading-spinner {
+.game-image.is-loading .windows-loading-spinner {
   opacity: 1;
 }
 
