@@ -4,7 +4,6 @@
   const announcementDialog = document.getElementById("announcementDialog");
   const announcementMessage = document.getElementById("announcementMessage");
   const announcementClose = document.getElementById("announcementClose");
-  let dismissTimeout = null;
 
   if (config?.supabaseUrl && config?.supabaseAnonKey && supabaseApi?.createClient) {
     const supabaseClient = supabaseApi.createClient(config.supabaseUrl, config.supabaseAnonKey);
@@ -15,17 +14,7 @@
 
   function showAnnouncement(message) {
     announcementMessage.textContent = message;
-    announcementDialog.dataset.dismissible = "false";
-    announcementClose.disabled = true;
-    announcementClose.textContent = "Close (wait 3 seconds)";
     if (!announcementDialog.open) announcementDialog.showModal();
-
-    window.clearTimeout(dismissTimeout);
-    dismissTimeout = window.setTimeout(() => {
-      announcementDialog.dataset.dismissible = "true";
-      announcementClose.disabled = false;
-      announcementClose.textContent = "Close";
-    }, 3000);
   }
 
   function subscribeToAnnouncements(supabaseClient) {
@@ -50,21 +39,8 @@
   }
 
   announcementClose.addEventListener("click", () => {
-    if (announcementDialog.dataset.dismissible === "true") announcementDialog.close();
+    announcementDialog.close();
   });
 
-  announcementDialog.addEventListener("cancel", event => {
-    if (announcementDialog.dataset.dismissible !== "true") event.preventDefault();
-  });
-
-  announcementDialog.addEventListener("click", event => {
-    if (event.target === announcementDialog && announcementDialog.dataset.dismissible === "true") {
-      announcementDialog.close();
-    }
-  });
-
-  announcementDialog.addEventListener("close", () => {
-    window.clearTimeout(dismissTimeout);
-    delete announcementDialog.dataset.dismissible;
-  });
+  announcementDialog.addEventListener("cancel", event => event.preventDefault());
 })();

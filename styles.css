@@ -763,14 +763,21 @@ body {
 .suggestions-link:hover { background: var(--surface-hover); }
 
 .announcement-dialog {
-  width: min(460px, calc(100% - 32px));
+  width: min(640px, calc(100% - 32px));
+  max-height: min(78vh, 580px);
+  min-height: min(320px, calc(100vh - 48px));
   margin: auto;
-  padding: 24px;
+  padding: 30px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
   color: var(--text);
   box-shadow: 0 24px 80px var(--soft-shadow);
+}
+
+.announcement-dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .announcement-dialog::backdrop {
@@ -784,15 +791,16 @@ body {
 }
 
 .announcement-dialog p {
-  margin: 0 0 20px;
-  line-height: 1.55;
+  flex: 1;
+  margin: 0 0 24px;
+  font-size: 1.08rem;
+  line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.announcement-dialog button:disabled {
-  opacity: .6;
-  cursor: wait;
+.announcement-dialog button {
+  align-self: flex-end;
 }
 
 .changelog-dialog {
