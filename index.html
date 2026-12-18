@@ -96,9 +96,9 @@
           <input id="batteryEnabled" class="switch-input" type="checkbox" checked>
           <span class="switch-track" aria-hidden="true"></span>
         </label>
-        <label class="setting-row" for="disableBrowserWarning">
-          <span class="setting-copy"><strong>Disable browser warning</strong><span>Hide the warning shown when using a browser other than Chrome.</span></span>
-          <input id="disableBrowserWarning" class="switch-input" type="checkbox">
+        <label class="setting-row" for="disableWarnings">
+          <span class="setting-copy"><strong>Disable warnings</strong><span>Hide all warnings.</span></span>
+          <input id="disableWarnings" class="switch-input" type="checkbox">
           <span class="switch-track" aria-hidden="true"></span>
         </label>
       </div>
@@ -134,6 +134,17 @@
       </div>
       <p id="changelogStatus" class="changelog-status" role="status" aria-live="polite"></p>
       <pre id="changelogContent" class="changelog-content"></pre>
+    </dialog>
+
+    <dialog id="gameWarningDialog" class="changelog-dialog game-warning-dialog" aria-labelledby="gameWarningTitle">
+      <div class="changelog-dialog-header">
+        <h2 id="gameWarningTitle">Loading note</h2>
+      </div>
+      <p class="game-warning-message">game might have issues loading if that happens reload the game</p>
+      <div class="game-warning-actions">
+        <button id="gameWarningCancel" class="changelog-close" type="button">Cancel</button>
+        <button id="gameWarningContinue" class="changelog-close" type="button">Continue to game</button>
+      </div>
     </dialog>
 
     <dialog id="gamePlayer" class="game-player-dialog" aria-labelledby="gamePlayerTitle">

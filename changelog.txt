@@ -3,6 +3,8 @@ Last Updated Dec 18 2026
 
 Fixed Papas Cheeseria Icon
 
+Added Warnings for nubbys number factory
+
 
 
 
@@ -45,6 +47,10 @@ Added Snow Rider 3D (special Request)
 Added Friday Night Funkin (special Request)
 
 fixed browser warning text
+
+Added a loading warning for Nubbys Number Factory
+
+Expanded the disable warnings setting to include the Nubbys Number Factory loading warning
 
 
 

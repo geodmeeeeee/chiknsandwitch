@@ -621,6 +621,10 @@ body {
 
 .changelog-dialog-header h2 { margin: 0; font-size: 1.15rem; }
 
+.game-warning-message { margin: 0 0 20px; line-height: 1.5; }
+
+.game-warning-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
 .changelog-close {
   min-height: 38px;
   padding: 7px 12px;

@@ -17,6 +17,9 @@ const changelogDialog = document.getElementById("changelogDialog");
 const changelogClose = document.getElementById("changelogClose");
 const changelogStatus = document.getElementById("changelogStatus");
 const changelogContent = document.getElementById("changelogContent");
+const gameWarningDialog = document.getElementById("gameWarningDialog");
+const gameWarningContinue = document.getElementById("gameWarningContinue");
+const gameWarningCancel = document.getElementById("gameWarningCancel");
 const changelogUnreadDot = changelogOpen.querySelector(".changelog-unread-dot");
 const updatePopup = document.getElementById("updatePopup");
 const browserWarning = document.getElementById("browserWarning");
@@ -35,7 +38,7 @@ const batteryFill = document.getElementById("batteryFill");
 const clockEnabled = document.getElementById("clockEnabled");
 const militaryTime = document.getElementById("militaryTime");
 const batteryEnabled = document.getElementById("batteryEnabled");
-const disableBrowserWarning = document.getElementById("disableBrowserWarning");
+const disableWarnings = document.getElementById("disableWarnings");
 const gamesPerPage = 24;
 const maxFavoriteGames = 4;
 const favoritesStorageKey = "favoriteGames";
@@ -67,6 +70,7 @@ function loadFavoriteGameTitles() {
 let currentPage = 1;
 let filteredGames = games;
 let lowBatteryWarningShown = false;
+let pendingWarnedGame = null;
 let favoriteGameTitles = loadFavoriteGameTitles();
 
 function showView(viewName) {
@@ -546,7 +550,13 @@ function handleGameClick(event) {
   if (!url || url === "#") return;
 
   event.preventDefault();
-  openGamePlayer(target.dataset.gameTitle, url);
+  const title = target.dataset.gameTitle;
+  if (title === "Nubbys Number Factory" && !disableWarnings.checked) {
+    pendingWarnedGame = { title, url };
+    gameWarningDialog.showModal();
+    return;
+  }
+  openGamePlayer(title, url);
 }
 
 function handleFavoriteClick(event) {
@@ -622,7 +632,7 @@ function isChromeBrowser() {
 }
 
 function showBrowserWarning() {
-  if (disableBrowserWarning.checked || isChromeBrowser()) return;
+  if (disableWarnings.checked || isChromeBrowser()) return;
 
   browserWarning.hidden = false;
   showBrowserWarning.frame = requestAnimationFrame(() => browserWarning.classList.add("is-visible"));
@@ -697,6 +707,25 @@ changelogClose.addEventListener("click", () => changelogDialog.close());
 changelogDialog.addEventListener("click", event => {
   if (event.target === changelogDialog) changelogDialog.close();
 });
+gameWarningContinue.addEventListener("click", () => {
+  const game = pendingWarnedGame;
+  pendingWarnedGame = null;
+  gameWarningDialog.close();
+  if (game) openGamePlayer(game.title, game.url);
+});
+gameWarningCancel.addEventListener("click", () => {
+  pendingWarnedGame = null;
+  gameWarningDialog.close();
+});
+gameWarningDialog.addEventListener("click", event => {
+  if (event.target === gameWarningDialog) {
+    pendingWarnedGame = null;
+    gameWarningDialog.close();
+  }
+});
+gameWarningDialog.addEventListener("cancel", () => {
+  pendingWarnedGame = null;
+});
 darkMode.checked = localStorage.getItem("theme") !== "light";
 document.documentElement.dataset.theme = darkMode.checked ? "dark" : "light";
 darkMode.addEventListener("change", () => setTheme(darkMode.checked));
@@ -706,13 +735,13 @@ reduceMotion.addEventListener("change", () => setReducedMotion(reduceMotion.chec
 clockEnabled.checked = localStorage.getItem("clockEnabled") !== "false";
 militaryTime.checked = localStorage.getItem("militaryTime") === "true";
 batteryEnabled.checked = localStorage.getItem("batteryEnabled") !== "false";
-disableBrowserWarning.checked = localStorage.getItem("disableBrowserWarning") === "true";
+disableWarnings.checked = localStorage.getItem("disableBrowserWarning") === "true";
 clockEnabled.addEventListener("change", () => setClockPreference(clockEnabled.checked));
 militaryTime.addEventListener("change", () => setMilitaryTimePreference(militaryTime.checked));
 batteryEnabled.addEventListener("change", () => setBatteryPreference(batteryEnabled.checked));
-disableBrowserWarning.addEventListener("change", () => {
-  localStorage.setItem("disableBrowserWarning", String(disableBrowserWarning.checked));
-  if (disableBrowserWarning.checked) hideBrowserWarning();
+disableWarnings.addEventListener("change", () => {
+  localStorage.setItem("disableBrowserWarning", String(disableWarnings.checked));
+  if (disableWarnings.checked) hideBrowserWarning();
 });
 syncStatusToggles();
 gamePlayerClose.addEventListener("click", () => closeGamePlayer());
