@@ -1,4 +1,14 @@
-Last Updated Dec 17 2026
+Last Updated Dec 18 2026
+
+
+Fixed Papas Cheeseria Icon
+
+
+
+
+
+
+
 
 Added a browser compatibility warning for browsers other than Chrome
 
@@ -39,19 +49,3 @@ fixed browser warning text
 
 
 
-
-changed order some games were listed
-
-Added Hextris
-
-Added Stacktris 
-
-Added Karlson 
-
-Added Alien Hominid
-
-Added Funny Battle 2 
-
-Added Nitro.car
-
-Added Idle Mining Empire
