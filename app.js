@@ -2,8 +2,20 @@ const grid = document.getElementById("gameGrid");
 const homeGames = document.getElementById("homeGames");
 const navigationTabs = [...document.querySelectorAll("[data-view]")];
 const darkMode = document.getElementById("darkMode");
+const holidayTheming = document.getElementById("holidayTheming");
 const reduceMotion = document.getElementById("reduceMotion");
+const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const search = document.getElementById("search");
+const searchToolbar = document.querySelector(".search-toolbar");
+const searchLightBulbs = [...document.querySelectorAll(".search-christmas-lights > span")];
+const searchLightStates = searchLightBulbs.map((bulb, index) => ({
+  bulb,
+  angle: 0,
+  velocity: 0,
+  stiffness: 7 + (index % 3) * 1.2,
+  damping: 2.2 + (index % 4) * .25,
+  phase: index * 1.13
+}));
 const emptyState = document.getElementById("emptyState");
 const gamePlayer = document.getElementById("gamePlayer");
 const gamePlayerTitle = document.getElementById("gamePlayerTitle");
@@ -72,6 +84,8 @@ let filteredGames = games;
 let lowBatteryWarningShown = false;
 let pendingWarnedGame = null;
 let favoriteGameTitles = loadFavoriteGameTitles();
+let searchLightAnimationFrame = null;
+let lastSearchLightFrameTime = 0;
 
 function showView(viewName) {
   const viewOrder = ["settings", "home", "games"];
@@ -93,9 +107,76 @@ function showView(viewName) {
     if (isActive) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   });
+
+  if (viewName === "games") startSearchLightSimulation();
+  else stopSearchLightSimulation();
+}
+
+function canAnimateSearchLights() {
+  const gamesView = searchToolbar?.closest(".page-view");
+  return document.documentElement.dataset.season === "christmas"
+    && document.visibilityState === "visible"
+    && !document.documentElement.classList.contains("reduce-motion")
+    && !reducedMotionPreference.matches
+    && gamesView
+    && !gamesView.hidden;
+}
+
+function animateSearchLights(timestamp) {
+  searchLightAnimationFrame = null;
+  if (!canAnimateSearchLights()) {
+    lastSearchLightFrameTime = 0;
+    return;
+  }
+
+  const delta = lastSearchLightFrameTime
+    ? Math.min((timestamp - lastSearchLightFrameTime) / 1000, .04)
+    : 1 / 60;
+  lastSearchLightFrameTime = timestamp;
+
+  searchLightStates.forEach(state => {
+    const ambientAngle = Math.sin(timestamp * .0008 + state.phase) * .055;
+    const acceleration = -state.stiffness * (state.angle - ambientAngle) - state.damping * state.velocity;
+    state.velocity += acceleration * delta;
+    state.angle += state.velocity * delta;
+
+    if (state.angle > .72) {
+      state.angle = .72;
+      state.velocity = -Math.abs(state.velocity) * .35;
+    } else if (state.angle < -.72) {
+      state.angle = -.72;
+      state.velocity = Math.abs(state.velocity) * .35;
+    }
+
+    state.bulb.style.setProperty("--swing-angle", `${state.angle}rad`);
+  });
+
+  searchLightAnimationFrame = requestAnimationFrame(animateSearchLights);
+}
+
+function startSearchLightSimulation() {
+  if (searchLightAnimationFrame !== null || !searchLightStates.length || !canAnimateSearchLights()) return;
+  searchLightAnimationFrame = requestAnimationFrame(animateSearchLights);
+}
+
+function stopSearchLightSimulation() {
+  if (searchLightAnimationFrame !== null) cancelAnimationFrame(searchLightAnimationFrame);
+  searchLightAnimationFrame = null;
+  lastSearchLightFrameTime = 0;
+  searchLightStates.forEach(state => {
+    state.angle = 0;
+    state.velocity = 0;
+    state.bulb.style.setProperty("--swing-angle", "0rad");
+  });
 }
 
 function updateLocalClock() {
+  const now = new Date();
+  const isChristmas = now.getMonth() === 11 && localStorage.getItem("holidayTheming") !== "false";
+  document.documentElement.dataset.season = isChristmas ? "christmas" : "standard";
+  if (isChristmas) startSearchLightSimulation();
+  else stopSearchLightSimulation();
+
   if (!localClock) return;
 
   const formatter = new Intl.DateTimeFormat(undefined, {
@@ -104,9 +185,9 @@ function updateLocalClock() {
     hour12: localStorage.getItem("militaryTime") !== "true"
   });
 
-  const formatted = formatter.format(new Date());
+  const formatted = formatter.format(now);
   localClock.textContent = formatted;
-  localClock.setAttribute("datetime", new Date().toISOString());
+  localClock.setAttribute("datetime", now.toISOString());
   localClock.setAttribute("aria-label", `Current time: ${formatted}`);
 }
 
@@ -271,6 +352,8 @@ function toggleFavoriteGame(title) {
 function setReducedMotion(enabled) {
   document.documentElement.classList.toggle("reduce-motion", enabled);
   localStorage.setItem("reduceMotion", String(enabled));
+  if (enabled) stopSearchLightSimulation();
+  else startSearchLightSimulation();
 }
 
 function setTheme(isDark) {
@@ -729,6 +812,11 @@ gameWarningDialog.addEventListener("cancel", () => {
 darkMode.checked = localStorage.getItem("theme") !== "light";
 document.documentElement.dataset.theme = darkMode.checked ? "dark" : "light";
 darkMode.addEventListener("change", () => setTheme(darkMode.checked));
+holidayTheming.checked = localStorage.getItem("holidayTheming") !== "false";
+holidayTheming.addEventListener("change", () => {
+  localStorage.setItem("holidayTheming", String(holidayTheming.checked));
+  updateLocalClock();
+});
 reduceMotion.checked = localStorage.getItem("reduceMotion") === "true";
 document.documentElement.classList.toggle("reduce-motion", reduceMotion.checked);
 reduceMotion.addEventListener("change", () => setReducedMotion(reduceMotion.checked));
@@ -792,6 +880,38 @@ gameFullscreen.addEventListener("click", async () => {
 document.addEventListener("fullscreenchange", syncFullscreenButton);
 
 search.addEventListener("input", filterGames);
+if (searchToolbar && searchLightBulbs.length) {
+  let lastPointerX = null;
+
+  searchToolbar.addEventListener("pointermove", event => {
+    if (event.pointerType === "touch" || !canAnimateSearchLights()) return;
+
+    const pointerMovement = lastPointerX === null
+      ? event.movementX
+      : event.clientX - lastPointerX;
+    lastPointerX = event.clientX;
+    if (!pointerMovement) return;
+
+    const direction = Math.sign(pointerMovement);
+    const impulse = Math.min(Math.abs(pointerMovement) / 18, 3.5) * 1.15;
+    searchLightStates.forEach(state => {
+      const bounds = state.bulb.getBoundingClientRect();
+      const distance = Math.abs(event.clientX - (bounds.left + bounds.width / 2));
+      const proximity = Math.max(0, 1 - distance / 170);
+      state.velocity += direction * proximity * proximity * impulse;
+    });
+
+    startSearchLightSimulation();
+  });
+
+  searchToolbar.addEventListener("pointerleave", () => {
+    lastPointerX = null;
+  });
+}
+reducedMotionPreference.addEventListener("change", event => {
+  if (event.matches) stopSearchLightSimulation();
+  else startSearchLightSimulation();
+});
 previousPage.addEventListener("click", () => goToPage(currentPage - 1));
 nextPage.addEventListener("click", () => goToPage(currentPage + 1));
 pageNumbers.addEventListener("click", event => {

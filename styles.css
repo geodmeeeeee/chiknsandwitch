@@ -74,6 +74,78 @@
   --page-current-border: #858b95;
 }
 
+:root[data-season="christmas"] {
+  --bg: #07130d;
+  --bg-glow: #153a24;
+  --surface: #111f16;
+  --surface-hover: #1b2c20;
+  --border: #2c4632;
+  --text: #f1f6ef;
+  --muted: #a9b9ac;
+  --accent: #e2bd68;
+  --nav-bg: rgba(9, 25, 15, .9);
+  --nav-border: rgba(75, 117, 82, .8);
+  --nav-active: #64272b;
+  --nav-active-border: rgba(173, 91, 77, .75);
+  --feature-border: #34523b;
+  --feature-start: #1e3927;
+  --feature-end: #12251a;
+  --image-bg: #1b2b20;
+  --card-bg: #142219;
+  --field-bg: #0c1911;
+  --selected-bg: #26422d;
+  --secondary-text: #d2dfd3;
+  --focus: #e2bd68;
+  --button-bg: #e2bd68;
+  --button-text: #1c281d;
+  --button-hover: #f1d88f;
+  --switch-bg: #334538;
+  --switch-border: #4a634f;
+  --switch-active: #47764e;
+  --switch-knob: #f4f5eb;
+  --soft-shadow: rgba(0, 0, 0, .38);
+  --hero-index: rgba(240, 244, 224, .1);
+  --focus-shadow: rgba(226, 189, 104, .22);
+  --page-current: #713239;
+  --page-current-border: #aa6260;
+}
+
+:root[data-theme="light"][data-season="christmas"] {
+  --bg: #f2f6ef;
+  --bg-glow: #ffffff;
+  --surface: #fffef9;
+  --surface-hover: #f1f6ed;
+  --border: #d6e1d3;
+  --text: #26362a;
+  --muted: #68786b;
+  --accent: #a12e38;
+  --nav-bg: rgba(255, 255, 255, .84);
+  --nav-border: rgba(191, 208, 190, .9);
+  --nav-active: #e5efe3;
+  --nav-active-border: rgba(166, 194, 164, .85);
+  --feature-border: #d8e4d4;
+  --feature-start: #e5f0e2;
+  --feature-end: #fff8eb;
+  --image-bg: #e8efe5;
+  --card-bg: rgba(255, 255, 255, .78);
+  --field-bg: #fbfcf8;
+  --selected-bg: #e5eee2;
+  --secondary-text: #536856;
+  --focus: #a12e38;
+  --button-bg: #a12e38;
+  --button-text: #ffffff;
+  --button-hover: #84252e;
+  --switch-bg: #e1e9de;
+  --switch-border: #c5d3c2;
+  --switch-active: #47764e;
+  --switch-knob: #ffffff;
+  --soft-shadow: rgba(34, 55, 37, .16);
+  --hero-index: rgba(70, 105, 73, .14);
+  --focus-shadow: rgba(161, 46, 56, .18);
+  --page-current: #a12e38;
+  --page-current-border: #c36c6b;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -191,6 +263,14 @@ body {
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
+}
+
+:root[data-season="christmas"] .local-clock {
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--accent);
 }
 
 .battery-indicator {
@@ -421,6 +501,158 @@ body {
 
 .games-view .search-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
 
+:root[data-season="christmas"] .games-view .search-toolbar {
+  margin-bottom: 76px;
+}
+
+.search-christmas-lights {
+  display: none;
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 8px;
+  left: 8px;
+  height: 58px;
+  pointer-events: none;
+}
+
+:root[data-season="christmas"] .search-christmas-lights {
+  display: block;
+}
+
+.search-christmas-lights::before,
+.search-christmas-lights::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -3px;
+  width: 9px;
+  height: 7px;
+  border: 1px solid rgba(226, 189, 104, .9);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #45483d, #d2bd7a 45%, #5b5841);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+}
+
+.search-christmas-lights::before { left: 0; }
+.search-christmas-lights::after { right: 0; }
+
+.search-light-wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 54px;
+  overflow: visible;
+}
+
+.search-light-wire path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.search-light-wire-shadow {
+  stroke: rgba(31, 28, 19, .92);
+  stroke-width: 6px;
+}
+
+.search-light-wire-core {
+  stroke: rgba(255, 222, 130, .98);
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 1px 5px rgba(255, 211, 107, .85));
+}
+
+.search-light-wire-clips {
+  stroke: rgba(226, 189, 104, .92);
+  stroke-linecap: round;
+  stroke-width: 2px;
+}
+
+.search-christmas-lights span {
+  position: absolute;
+  top: 0;
+  left: var(--position);
+  width: 12px;
+  height: calc(var(--drop) + 26px);
+  transform-origin: 50% 0;
+  transform: rotate(var(--swing-angle, 0rad));
+}
+
+.search-christmas-lights span::before {
+  content: "";
+  position: absolute;
+  top: var(--wire-drop);
+  left: 50%;
+  width: 1px;
+  height: calc(var(--drop) - var(--wire-drop));
+  background: linear-gradient(rgba(226, 189, 104, .75), rgba(226, 189, 104, .45));
+}
+
+.search-christmas-lights span i {
+  position: absolute;
+  top: var(--drop);
+  left: 50%;
+  width: 18px;
+  height: 21px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(
+    ellipse at 32% 25%,
+    rgba(255, 255, 255, .98) 0 8%,
+    color-mix(in srgb, var(--bulb) 74%, white) 18%,
+    var(--bulb) 56%,
+    color-mix(in srgb, var(--bulb) 58%, #101610) 100%
+  );
+  box-shadow: inset -2px -3px 4px rgba(0, 0, 0, .35);
+  animation: search-light-glow var(--glow-duration, 2.6s) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.search-christmas-lights span i::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 4px;
+  width: 10px;
+  height: 6px;
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #45483d, #d2bd7a 45%, #5b5841);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+
+.search-christmas-lights span i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 3px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .86);
+  filter: blur(.3px);
+}
+
+.search-christmas-lights span:nth-of-type(1) { --position: 5.55%; --wire-drop: 27px; --drop: 31px; --bulb: #ff5968; --delay: -.15s; --glow-duration: 1.9s; }
+.search-christmas-lights span:nth-of-type(2) { --position: 16.65%; --wire-drop: 27px; --drop: 31px; --bulb: #62dc8d; --delay: -.8s; --glow-duration: 2.7s; }
+.search-christmas-lights span:nth-of-type(3) { --position: 27.75%; --wire-drop: 27px; --drop: 31px; --bulb: #ffd36b; --delay: -1.4s; --glow-duration: 1.5s; }
+.search-christmas-lights span:nth-of-type(4) { --position: 38.85%; --wire-drop: 27px; --drop: 31px; --bulb: #ff5968; --delay: -.35s; --glow-duration: 3.2s; }
+.search-christmas-lights span:nth-of-type(5) { --position: 49.95%; --wire-drop: 27px; --drop: 31px; --bulb: #62dc8d; --delay: -1.05s; --glow-duration: 2.2s; }
+.search-christmas-lights span:nth-of-type(6) { --position: 61.05%; --wire-drop: 27px; --drop: 31px; --bulb: #ffd36b; --delay: -.7s; --glow-duration: 1.7s; }
+.search-christmas-lights span:nth-of-type(7) { --position: 72.15%; --wire-drop: 27px; --drop: 31px; --bulb: #ff5968; --delay: -1.75s; --glow-duration: 2.9s; }
+.search-christmas-lights span:nth-of-type(8) { --position: 83.25%; --wire-drop: 27px; --drop: 31px; --bulb: #62dc8d; --delay: -.15s; --glow-duration: 2s; }
+.search-christmas-lights span:nth-of-type(9) { --position: 94.4%; --wire-drop: 27px; --drop: 31px; --bulb: #ffd36b; --delay: -.95s; --glow-duration: 1.6s; }
+
+@keyframes search-light-glow {
+  0%, 100% {
+    opacity: .92;
+    box-shadow: 0 0 8px 4px color-mix(in srgb, var(--bulb) 70%, transparent), 0 0 20px 8px color-mix(in srgb, var(--bulb) 58%, transparent), inset -2px -3px 4px rgba(0, 0, 0, .35);
+  }
+  45% {
+    opacity: 1;
+    box-shadow: 0 0 15px 7px color-mix(in srgb, var(--bulb) 85%, transparent), 0 0 38px 15px color-mix(in srgb, var(--bulb) 70%, transparent), inset -2px -3px 4px rgba(0, 0, 0, .35);
+  }
+}
+
 .settings-view { width: min(760px, 100%); margin: 0 auto; padding: 4px 0 60px; }
 .settings-list { border-top: 1px solid var(--border); }
 
@@ -584,6 +816,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .search-christmas-lights span { animation: none; }
+  .search-christmas-lights span i { animation: none; }
+
   .update-popup.is-visible,
   .update-popup.is-hiding,
   .changelog-dialog[open],
