@@ -5,8 +5,10 @@ const darkMode = document.getElementById("darkMode");
 const holidayTheming = document.getElementById("holidayTheming");
 const reduceMotion = document.getElementById("reduceMotion");
 const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const snowfall = document.getElementById("snowfall");
 const search = document.getElementById("search");
 const searchToolbar = document.querySelector(".search-toolbar");
+const searchLights = document.querySelector(".search-christmas-lights");
 const searchLightBulbs = [...document.querySelectorAll(".search-christmas-lights > span")];
 const searchLightStates = searchLightBulbs.map((bulb, index) => ({
   bulb,
@@ -87,6 +89,25 @@ let favoriteGameTitles = loadFavoriteGameTitles();
 let searchLightAnimationFrame = null;
 let lastSearchLightFrameTime = 0;
 
+function initializeSnowfall() {
+  if (!snowfall) return;
+
+  const flakes = document.createDocumentFragment();
+  for (let index = 0; index < 44; index += 1) {
+    const flake = document.createElement("span");
+    const duration = 9 + Math.random() * 12;
+    flake.className = "snowflake";
+    flake.style.setProperty("--left", `${Math.random() * 100}%`);
+    flake.style.setProperty("--size", `${2 + Math.random() * 4}px`);
+    flake.style.setProperty("--opacity", `${.28 + Math.random() * .58}`);
+    flake.style.setProperty("--drift", `${Math.round(Math.random() * 120 - 60)}px`);
+    flake.style.setProperty("--duration", `${duration}s`);
+    flake.style.setProperty("--delay", `${-Math.random() * duration}s`);
+    flakes.append(flake);
+  }
+  snowfall.append(flakes);
+}
+
 function showView(viewName) {
   const viewOrder = ["settings", "home", "games"];
   const currentView = document.querySelector(".page-view:not([hidden])");
@@ -140,11 +161,11 @@ function animateSearchLights(timestamp) {
     state.velocity += acceleration * delta;
     state.angle += state.velocity * delta;
 
-    if (state.angle > .72) {
-      state.angle = .72;
+    if (state.angle > 1.05) {
+      state.angle = 1.05;
       state.velocity = -Math.abs(state.velocity) * .35;
-    } else if (state.angle < -.72) {
-      state.angle = -.72;
+    } else if (state.angle < -1.05) {
+      state.angle = -1.05;
       state.velocity = Math.abs(state.velocity) * .35;
     }
 
@@ -880,7 +901,7 @@ gameFullscreen.addEventListener("click", async () => {
 document.addEventListener("fullscreenchange", syncFullscreenButton);
 
 search.addEventListener("input", filterGames);
-if (searchToolbar && searchLightBulbs.length) {
+if (searchToolbar && searchLights && searchLightBulbs.length) {
   let lastPointerX = null;
 
   searchToolbar.addEventListener("pointermove", event => {
@@ -890,15 +911,19 @@ if (searchToolbar && searchLightBulbs.length) {
       ? event.movementX
       : event.clientX - lastPointerX;
     lastPointerX = event.clientX;
-    if (!pointerMovement) return;
+    if (!Number.isFinite(pointerMovement) || pointerMovement === 0) return;
 
-    const direction = Math.sign(pointerMovement);
-    const impulse = Math.min(Math.abs(pointerMovement) / 18, 3.5) * 1.15;
+    const pointerDelta = Math.max(-36, Math.min(36, pointerMovement));
+    const lightsBounds = searchLights.getBoundingClientRect();
     searchLightStates.forEach(state => {
-      const bounds = state.bulb.getBoundingClientRect();
-      const distance = Math.abs(event.clientX - (bounds.left + bounds.width / 2));
-      const proximity = Math.max(0, 1 - distance / 170);
-      state.velocity += direction * proximity * proximity * impulse;
+      const anchorX = lightsBounds.left + state.bulb.offsetLeft + state.bulb.offsetWidth / 2;
+      const distance = Math.abs(event.clientX - anchorX);
+      const influence = Math.exp(-.5 * (distance / 70) ** 2);
+      const angle = state.angle - pointerDelta * .012 * influence;
+      state.angle = Math.max(-1.05, Math.min(1.05, angle));
+      const velocity = state.velocity - pointerDelta * .065 * influence;
+      state.velocity = Math.max(-5, Math.min(5, velocity));
+      state.bulb.style.setProperty("--swing-angle", `${state.angle}rad`);
     });
 
     startSearchLightSimulation();
@@ -925,6 +950,7 @@ pageInput.addEventListener("keydown", event => {
   goToPage(Number(pageInput.value));
 });
 updateLocalClock();
+initializeSnowfall();
 updateBatteryStatus();
 setInterval(updateLocalClock, 1000);
 render(games, "pop");

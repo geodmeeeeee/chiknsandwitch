@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="snowfall" class="snowfall" aria-hidden="true"></div>
   <div id="updatePopup" class="update-popup" role="status" aria-live="polite" aria-atomic="true" hidden>
     Updated site
   </div>
@@ -190,11 +191,10 @@
     </dialog>
   </main>
 
-  <!-- F3 creator notification -->
+  <!-- F3/F7 creator notification -->
   <div id="creatorNotification" class="creator-notification" role="status" aria-live="polite" aria-hidden="true">
     <span class="creator-notification-dot" aria-hidden="true"></span>
     <span>Made by Matthew Gibson</span>
-    <button id="closeCreatorNotification" type="button" aria-label="Dismiss notification">&times;</button>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -205,8 +205,7 @@
   <script>
     (() => {
       const notification = document.getElementById('creatorNotification');
-      const closeButton = document.getElementById('closeCreatorNotification');
-      if (!notification || !closeButton) return;
+      if (!notification) return;
 
       function toggleNotification() {
         const visible = notification.classList.toggle('is-visible');
@@ -214,14 +213,17 @@
       }
 
       document.addEventListener('keydown', (event) => {
-        if (event.key !== 'F3' || event.repeat) return;
+        if (event.repeat) return;
+
+        if (event.key === 'F7') {
+          event.preventDefault();
+          toggleNotification();
+          return;
+        }
+
+        if (event.key !== 'F3') return;
         event.preventDefault();
         toggleNotification();
-      });
-
-      closeButton.addEventListener('click', () => {
-        notification.classList.remove('is-visible');
-        notification.setAttribute('aria-hidden', 'true');
       });
     })();
   </script>

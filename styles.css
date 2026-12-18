@@ -156,6 +156,42 @@ body {
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+.snowfall {
+  display: none;
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  backdrop-filter: blur(3px);
+}
+
+:root[data-season="christmas"] .snowfall {
+  display: block;
+}
+
+:root.reduce-motion .snowfall { display: none; }
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0, #eaf5ff 48%, #c7ddf2 100%);
+  box-shadow: 0 0 7px rgba(220, 239, 255, .62);
+  opacity: var(--opacity);
+  animation: snowfall-fall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes snowfall-fall {
+  0% { transform: translate3d(0, -8vh, 0); }
+  35% { transform: translate3d(var(--drift), 30vh, 0); }
+  70% { transform: translate3d(0, 68vh, 0); }
+  100% { transform: translate3d(var(--drift), 108vh, 0); }
+}
+
 .update-popup {
   position: fixed;
   z-index: 1000;
@@ -227,6 +263,8 @@ body {
 .battery-warning { top: 100px; }
 
 .container {
+  position: relative;
+  z-index: 1;
   width: min(1200px, calc(100% - 40px));
   margin: 0 auto;
   padding: 48px 0 56px;
@@ -512,7 +550,7 @@ body {
   right: 8px;
   left: 8px;
   height: 58px;
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 :root[data-season="christmas"] .search-christmas-lights {
@@ -859,6 +897,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .search-christmas-lights span { animation: none; }
   .search-christmas-lights span i { animation: none; }
+  :root[data-season="christmas"] .snowfall { display: none; }
 
   .update-popup.is-visible,
   .update-popup.is-hiding,
@@ -1406,8 +1445,8 @@ body {
 /* F3 creator notification */
 .creator-notification {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  top: 12px;
+  left: 50%;
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -1423,14 +1462,14 @@ body {
   font-weight: 600;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-12px);
+  transform: translate(-50%, -120%);
   transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
 }
 
 .creator-notification.is-visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
 }
 
 .creator-notification-dot {
@@ -1439,31 +1478,6 @@ body {
   flex: none;
   border-radius: 50%;
   background: var(--accent);
-}
-
-#closeCreatorNotification {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  flex: none;
-  place-items: center;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 1.35rem;
-  cursor: pointer;
-}
-
-#closeCreatorNotification:hover {
-  background: var(--surface-hover);
-  color: var(--text);
-}
-
-#closeCreatorNotification:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
