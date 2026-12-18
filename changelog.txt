@@ -9,6 +9,8 @@ Added Pico VS Bear
 
 Added CircloO 2
 
+changed splash text
+
 
 
 
