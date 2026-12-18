@@ -9,6 +9,8 @@ Added Pico VS Bear
 
 Added CircloO 2
 
+Added Xmas theming to the site
+
 changed splash text
 
 
