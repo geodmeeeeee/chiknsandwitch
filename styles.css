@@ -762,6 +762,39 @@ body {
 
 .suggestions-link:hover { background: var(--surface-hover); }
 
+.announcement-dialog {
+  width: min(460px, calc(100% - 32px));
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 80px var(--soft-shadow);
+}
+
+.announcement-dialog::backdrop {
+  background: rgba(0, 0, 0, .56);
+  backdrop-filter: blur(3px);
+}
+
+.announcement-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+}
+
+.announcement-dialog p {
+  margin: 0 0 20px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.announcement-dialog button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
 .changelog-dialog {
   width: min(500px, calc(100% - 32px));
   max-height: min(78vh, 620px);
